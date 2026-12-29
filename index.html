@@ -492,7 +492,7 @@ textarea.cain{width:100%;box-sizing:border-box;min-height:90px}
 .cachip button{background:none;border:0;color:inherit;cursor:pointer;font:inherit;padding:0 2px}
 .cachip.done span{text-decoration:line-through;opacity:.6}
 .caun{display:flex;gap:8px;align-items:center;padding:6px 0;flex-wrap:wrap}.caun span{flex:1;min-width:140px}
-.warn{color:#ffd27a;font-weight:500}.tgrid>[hidden]{display:none!important}#v-work #sess,#v-work #exs,#v-work #exSub,#v-work #exChip,#v-work .stack,#v-work .resetrow{display:none!important}
+.warn{color:#ffd27a;font-weight:500}#collage[hidden]{display:none!important}.sdrow{padding:10px 0;border-top:1px solid rgba(255,255,255,.14)}.sdrow p{display:flex;justify-content:space-between;margin:0 0 7px}.sdrev{display:flex;gap:8px;margin-top:5px;align-items:flex-start}.sdrev small{width:22px;flex:none;color:var(--iv3);font-size:11px;line-height:11px}.sdots{display:flex;flex-wrap:wrap;gap:4px}.sdots i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.18)}.sdots i.on{background:var(--c);box-shadow:0 0 8px var(--c)}input.cadate{display:block;margin-top:6px;width:150px;font-size:13px}.tgrid>[hidden]{display:none!important}#v-work #sess,#v-work #exs,#v-work #exSub,#v-work #exChip,#v-work .stack,#v-work .resetrow{display:none!important}
 @media(max-width:600px){.caday{grid-template-columns:auto minmax(0,1fr)}.caday .cachips{grid-column:1/3}}
 </style>
 </head>
@@ -578,7 +578,8 @@ textarea.cain{width:100%;box-sizing:border-box;min-height:90px}
 <path d="M960 408q48 8 62 30l-50-8z" fill="#fff6cf"/><path d="M1020 432L1200 410V486Z" fill="#fff3b0" opacity=".13"/><path d="M180 426h34v12h-32z" fill="#ff2a3c"/><path d="M180 432H60" stroke="#ff2a3c" stroke-width="5" opacity=".5"/>
 <g transform="translate(362 468)"><circle r="56" fill="#08080a"/><circle r="40" fill="#17181d" stroke="#8d929c" stroke-width="3"/><path d="M0 -6L-7 -36L7 -36Z" transform="rotate(0)" fill="#cfd3da"/><path d="M0 -6L-7 -36L7 -36Z" transform="rotate(72)" fill="#cfd3da"/><path d="M0 -6L-7 -36L7 -36Z" transform="rotate(144)" fill="#cfd3da"/><path d="M0 -6L-7 -36L7 -36Z" transform="rotate(216)" fill="#cfd3da"/><path d="M0 -6L-7 -36L7 -36Z" transform="rotate(288)" fill="#cfd3da"/><circle r="10" fill="#ff4a3d"/></g><g transform="translate(860 468)"><circle r="56" fill="#08080a"/><circle r="40" fill="#17181d" stroke="#8d929c" stroke-width="3"/><path d="M0 -6L-7 -36L7 -36Z" transform="rotate(0)" fill="#cfd3da"/><path d="M0 -6L-7 -36L7 -36Z" transform="rotate(72)" fill="#cfd3da"/><path d="M0 -6L-7 -36L7 -36Z" transform="rotate(144)" fill="#cfd3da"/><path d="M0 -6L-7 -36L7 -36Z" transform="rotate(216)" fill="#cfd3da"/><path d="M0 -6L-7 -36L7 -36Z" transform="rotate(288)" fill="#cfd3da"/><circle r="10" fill="#ff4a3d"/></g></svg></div>
   <div class="hero">
-    <div class="glass collage" id="collage"><div class="big dot">2027</div></div>
+    <div class="glass card tc" style="--c:var(--t4)"><div class="ttl"><h3>Subject progress</h3><em><a href="#ca" style="color:inherit">Open CA plan →</a></em></div><p class="sub" style="font-size:14px;margin:0 0 6px">One dot is one study day. Tick days in CA plan.</p><div id="subDots"></div></div>
+    <div class="glass collage" id="collage" hidden><div class="big dot">2027</div></div>
     <div class="glass takeoff">
       <div><div class="row" style="justify-content:space-between;gap:10px"><div class="kick" id="cdLabel" style="margin:0">Countdown</div><span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Here we go</span></div>
         <div class="count" style="margin-top:10px"><span class="num dot" id="cdNum">–</span><span id="cdTx">days to 2027</span></div></div>
@@ -593,7 +594,7 @@ textarea.cain{width:100%;box-sizing:border-box;min-height:90px}
 </section>
 <section class="view" id="v-ca">
   <div class="head"><div><div class="kick">May 2027 attempt · three revisions</div><h1>My CA plan</h1></div><div class="tools"><button class="ghost tap" data-tool="backup">Back up</button></div></div>
-  <div class="glass card tc" style="--c:var(--t4)"><div class="ttl"><h3>Days per subject</h3><em>Change any number or the start date</em></div>
+  <div class="glass card tc" style="--c:var(--t4)"><div class="ttl"><h3>Days per subject</h3><em>Change days or any start date. Later subjects follow.</em></div>
     <p>Start <input type="date" class="cain" id="caStart"> <span id="caSum"></span></p><div style="overflow-x:auto"><table class="catab" id="caTab"></table></div></div>
   <p class="tools" style="margin-top:14px"><button class="btn tap" id="caIcs">Add my plan to Calendar</button></p>
   <div class="cagrid" id="caCards"></div>
@@ -606,6 +607,7 @@ textarea.cain{width:100%;box-sizing:border-box;min-height:90px}
 </section>
 <section class="view" id="v-today">
   <div class="head"><div><div class="kick" id="todayDate">Today</div><h1>Today + this week</h1></div><div class="medals" id="medals" aria-label="Medals this week"></div></div>
+  <div class="tools daypick" style="margin-bottom:14px;align-items:center"><button class="ghost tap" data-tool="dprev" aria-label="Day before">‹</button><input type="date" class="cain dayin" aria-label="Day to fill in"><button class="ghost tap" data-tool="dnext" aria-label="Day after">›</button><button class="ghost tap" data-tool="dtoday">Back to today</button><span class="warn daynote"></span></div>
   <div class="tgrid">
     <div class="glass card c12 mind">
       <div><h3>My day today</h3><p class="lbl">Each glowing block is a habit done. 4 a day.</p><div class="pix" id="pix"></div><div class="pixd" id="pixd"></div><div class="pixleg"><span style="--c:var(--t1)">Water</span><span style="--c:var(--t2)">Sleep</span><span style="--c:var(--t4)">Study</span><span style="--c:var(--t3)">Brushing</span></div></div>
@@ -685,6 +687,7 @@ textarea.cain{width:100%;box-sizing:border-box;min-height:90px}
 <section class="view" id="v-work">
   <div class="head"><div><div class="kick">One tap when I am done</div><h1>Workouts</h1></div><div class="topright"><div class="wdots" id="wdots"></div><span class="pill" id="wPill"></span><button class="btn tap" id="strongBtn">Import from Strong</button><input type="file" id="strongFile" accept=".csv,text/csv" hidden></div></div>
   <div class="glass card tc" style="--c:var(--t6);margin-bottom:18px"><div class="ttl"><h3>From Strong</h3><em id="strongSum"></em></div><div id="strongList" class="grid" style="gap:8px"></div></div>
+  <div class="tools daypick" style="margin-bottom:14px;align-items:center"><button class="ghost tap" data-tool="dprev" aria-label="Day before">‹</button><input type="date" class="cain dayin" aria-label="Day to fill in"><button class="ghost tap" data-tool="dnext" aria-label="Day after">›</button><button class="ghost tap" data-tool="dtoday">Back to today</button><span class="warn daynote"></span></div>
   <div class="sess" id="sess"></div>
   <div class="tgrid" style="margin-top:18px">
     <div class="glass card c12 tc" id="exCard" style="--c:var(--t6)"><div class="ttl"><svg class="i3" viewBox="0 0 56 40"><use href="#i-dumb"/></svg><h3 id="exT"></h3><span class="chip" id="exChip"></span></div><div class="meta"><em id="exSub" style="font-style:normal;color:var(--iv2);font-size:14px"></em></div><div class="exs" id="exs"></div>
@@ -740,9 +743,11 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const dk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const now=new Date(), TODAY=dk(now);
+const shifted=()=>new Date(Date.now()-4*36e5);
+let now=shifted(), TODAY=dk(now);
+const REAL=TODAY;
 const mon=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
-const WEEK=dk(mon(now));
+let WEEK=dk(mon(now));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
 const UP='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>';
@@ -932,7 +937,7 @@ function renderWheel(){const cx=300,cy=300,r0=66,R=200,n=AREAS.length;let t=`<de
 
 /* ===== v6: brain dump, check-in, streaks, week planner, food, workouts ===== */
 const DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-const todayIdx=(now.getDay()+6)%7;
+let todayIdx=(now.getDay()+6)%7;
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const uid=()=>Math.random().toString(36).slice(2,9);
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
@@ -965,11 +970,11 @@ function parseLine(raw){
  return {t,days,rec,h,dur,wkOff}}
 
 /* week planner */
-let vw=0;const H0=0,H1=24,PH=36;
+let vw=0;const H0=4,H1=28,PH=36,hx=x=>x<4?x+24:x;
 const wkKey=()=>dk(addDays(mon(now),7*vw));
 const blocksOf=k=>S.blocks[k]||(S.blocks[k]=[]);
 function blocksFor(k){const out=(S.blocks[k]||[]).map(b=>Object.assign({},b));const rd=S.recDone||{};S.rec.forEach(r=>r.days.forEach(d=>out.push({id:r.id+':'+d,rid:r.id,t:r.t,d,h:r.h,dur:r.dur,c:r.c,rec:1,done:!!rd[k+':'+r.id+':'+d]})));return out}
-const fmtT=h=>{if(h==null)return '';const hh=Math.floor(h),mm=Math.round((h-hh)*60),h12=hh%12||12;return h12+(mm?':'+pad(mm):'')+(hh>=12?'pm':'am')};
+const fmtT=h=>{if(h==null)return '';const hh=Math.floor(h)%24,mm=Math.round((h-Math.floor(h))*60),h12=hh%12||12;return h12+(mm?':'+pad(mm):'')+(hh>=12?'pm':'am')};
 const fmtD=x=>x.getDate()+' '+x.toLocaleDateString('en-GB',{month:'short'});
 function renderWeek(){const k=wkKey(),a=addDays(mon(now),7*vw),B=blocksFor(k),cur=vw===0;
  $('#wkLbl').textContent=cur?'This week':vw===1?'Next week':vw===-1?'Last week':vw>0?'In '+vw+' weeks':(-vw)+' weeks ago';
@@ -979,12 +984,12 @@ function renderWeek(){const k=wkKey(),a=addDays(mon(now),7*vw),B=blocksFor(k),cu
  for(let i=0;i<7;i++)h+=`<div class="any">${B.filter(x=>x.d===i&&x.h==null).map(x=>`<button class="achip tap ${x.done?'done':''}" data-bt="${x.id}" style="--c:var(--${x.c})">${x.rec?'↻ ':''}${esc(x.t)}</button>`).join('')}</div>`;
  let gut=`<div class="hrs" style="height:${(H1-H0)*PH}px">`;for(let x=H0+1;x<H1;x++)gut+=`<span class="hlab" style="top:${(x-H0)*PH}px">${fmtT(x)}</span>`;h+=gut+'</div>';
  const off=cur?wk().off:(S.weeks[k]?S.weeks[k].off:null);
- for(let i=0;i<7;i++){const td=dk(addDays(a,i))===TODAY,T=B.filter(x=>x.d===i&&x.h!=null).sort((p,q)=>p.h-q.h);
-  const lanes=[];T.forEach(x=>{const st=Math.max(H0,x.h);let L=lanes.findIndex(e=>e<=st+.001);if(L<0){L=lanes.length;lanes.push(0)}lanes[L]=st+x.dur/60;x._l=L});const nL=Math.max(1,lanes.length);
+ for(let i=0;i<7;i++){const td=dk(addDays(a,i))===TODAY,T=B.filter(x=>x.d===i&&x.h!=null).sort((p,q)=>hx(p.h)-hx(q.h));
+  const lanes=[];T.forEach(x=>{const st=Math.max(H0,hx(x.h));let L=lanes.findIndex(e=>e<=st+.001);if(L<0){L=lanes.length;lanes.push(0)}lanes[L]=st+x.dur/60;x._l=L});const nL=Math.max(1,lanes.length);
   let col=`<div class="col ${td?'td':''} ${off===i?'off':''}" data-col="${i}" style="height:${(H1-H0)*PH}px">`;
-  T.forEach((x,j)=>{const top=(Math.min(Math.max(x.h,H0),H1-.5)-H0)*PH,ht=Math.max(x.dur/60*PH-3,28);
+  T.forEach((x,j)=>{const top=(Math.min(Math.max(hx(x.h),H0),H1-.5)-H0)*PH,ht=Math.max(x.dur/60*PH-3,28);
    col+=`<div class="blk ${x.done?'done':''}" data-b="${x.id}" tabindex="0" role="button" aria-label="${esc(x.t)}, ${fmtT(x.h)}" style="--c:var(--${x.c});top:${top}px;height:${ht}px;left:calc(${x._l/nL*100}% + 3px);width:calc(${100/nL}% - 6px);animation-delay:${j*50}ms"><b>${x.rec?'↻ ':''}${esc(x.t)}</b><small>${fmtT(x.h)}${x.dur!==60?' · '+(x.dur<60?x.dur+' min':(x.dur/60)+' h'):''}</small><button class="x" data-bx="${x.id}" aria-label="Remove ${esc(x.t)}">×</button></div>`});
-  if(td){const hn=new Date().getHours()+new Date().getMinutes()/60;if(hn>=H0&&hn<=H1)col+=`<div class="nowl" style="top:${(hn-H0)*PH}px"></div>`}
+  if(td){const hn=hx(new Date().getHours()+new Date().getMinutes()/60);if(hn>=H0&&hn<=H1)col+=`<div class="nowl" style="top:${(hn-H0)*PH}px"></div>`}
   h+=col+'</div>'}
  $('#cal').innerHTML=h;renderNums(k,a);renderLater()}
 const findOwn=(k,id)=>(S.blocks[k]||[]).find(b=>b.id===id);
@@ -1027,7 +1032,7 @@ function renderHStreaks(){const el=$('#hs');if(!el)return;const a=new Date(now.g
 function renderLine(){const inp=$('#line');if(document.activeElement!==inp)inp.value=day().line||'';
  const past=Object.keys(S.days).filter(k=>k<TODAY&&S.days[k].line&&S.days[k].line.trim()).sort().reverse().slice(0,3);
  $('#lines').innerHTML=past.map(k=>`<div><b>${new Date(k+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric'})}</b>${esc(S.days[k].line)}</div>`).join('')||'<p class="empty">My past lines show up here.</p>'}
-function renderTodayCal(){const B=blocksFor(WEEK).filter(b=>b.d===todayIdx).sort((p,q)=>(p.h==null?-1:p.h)-(q.h==null?-1:q.h));
+function renderTodayCal(){const B=blocksFor(WEEK).filter(b=>b.d===todayIdx).sort((p,q)=>(p.h==null?-1:hx(p.h))-(q.h==null?-1:hx(q.h)));
  $('#tcal').innerHTML=B.length?B.map(b=>`<div style="--c:var(--${b.c})" class="${b.done?'dn':''}"><small>${b.h==null?'Any time':fmtT(b.h)}</small>${b.rec?'↻ ':''}${esc(b.t)}</div>`).join(''):'<p class="empty">Nothing yet. Clear your head above, or open my week.</p>'}
 function renderDump(){const ta=$('#dump');if(document.activeElement!==ta)ta.value=S.dump||''}
 function renderPixels(){const fk=Object.keys(S.days).filter(k=>dayScore(S.days[k])).sort()[0],st0=new Date(2026,11,14),st=fk&&fk<dk(st0)?mon(new Date(fk+'T12:00')):st0,en=new Date(2027,11,31),cols=Math.ceil((Math.round((en-st)/864e5)+1)/7),MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];let cells='',lab='',logged=0,lastM=-1;
@@ -1160,7 +1165,7 @@ function renderWu(){const u=day().wu||{};$('#wu').innerHTML=WU.map((x,i)=>`<butt
  cal.addEventListener('pointermove',e=>{if(!dB)return;const dx=e.clientX-dB.x,dy=e.clientY-dB.y;if(!dB.moved&&Math.hypot(dx,dy)<6)return;if(!dB.moved){dB.moved=true;dB.el.classList.add('drag');blip(520,.04)}dB.el.style.transform=`translate(${dx}px,${dy}px) rotate(${Math.max(-4,Math.min(4,dx/40))}deg) scale(1.04)`});
  cal.addEventListener('pointerup',e=>{if(!dB)return;const d=dB;dB=null;if(!d.moved){toggleBlock(d.id);return}
   let nc=d.col;$$('#cal .col').forEach((c,i)=>{const r=c.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<r.right)nc=i});
-  let nh=Math.round(((d.top+(e.clientY-d.y))/PH+H0)*4)/4;nh=Math.max(H0,Math.min(H1-.25,nh));moveBlock(d.id,nc,nh)});
+  let nh=Math.round(((d.top+(e.clientY-d.y))/PH+H0)*4)/4;nh=Math.max(H0,Math.min(H1-.25,nh));moveBlock(d.id,nc,nh%24)});
  cal.addEventListener('pointercancel',()=>{if(dB){dB.el.style.transform='';dB.el.classList.remove('drag');dB=null}})}
 
 /* v6 taps */
@@ -1257,18 +1262,22 @@ const RV=['1st revision','2nd revision','3rd revision'];
 let caSub='fr',caRev=0;
 const SYL={"fr": ["Introduction to Ind AS", "Conceptual Framework", "Presentation of Financial Statements", "Measurement based on Accounting Policies", "Assets of Financial Statements", "Liabilities of Financial Statements", "Items impacting Financial Statements", "Disclosures in Financial Statements", "Revenue from Contracts with Customers", "Other Indian Accounting Standards", "Financial Instruments", "Business Combinations", "Consolidated and Separate Financial Statements", "First-time Adoption of Ind AS", "Analysis of Financial Statements", "Professional and Ethical Duties", "Accounting and Technology"], "afm": ["Financial Policy and Corporate Strategy", "Risk Management", "Advanced Capital Budgeting Decisions", "Security Analysis", "Security Valuation", "Portfolio Management", "Securitisation", "Mutual Funds", "Derivatives Analysis and Valuation", "Foreign Exchange Exposure and Risk Management", "International Financial Management", "Interest Rate Risk Management", "Business Valuation", "Mergers, Acquisitions and Corporate Restructuring", "Startup Finance"], "audit": ["Quality Control", "General Auditing Principles and Auditors' Responsibilities", "Audit Planning, Strategy and Execution", "Materiality, Risk Assessment and Internal Control", "Audit Evidence", "Completion and Review", "Reporting", "Specialised Areas", "Related Services", "Review of Financial Information", "Prospective Financial Information and Other Assurance", "Digital Auditing and Assurance", "Group Audits", "Audit of Banks and NBFCs", "Audit of Public Sector Undertakings", "Internal Audit", "Due Diligence, Investigation and Forensic Audit", "SDG and ESG Assurance", "Professional Ethics and Liabilities of Auditors"], "dt": ["Basic Concepts", "Incomes not forming part of Total Income", "Profits and Gains of Business or Profession", "Capital Gains", "Income from Other Sources", "Income of Other Persons", "Set-off and Carry Forward of Losses", "Deductions from Gross Total Income", "Assessment of Various Entities", "Assessment of Trusts and Institutions", "Tax Planning, Avoidance and Evasion", "Taxation of Digital Transactions", "Deduction, Collection and Recovery of Tax", "Income-tax Authorities", "Assessment Procedure", "Appeals and Revision", "Dispute Resolution", "Miscellaneous Provisions", "Unethical Tax Practices and Tax Audit", "Non-Resident Taxation", "Double Taxation Relief", "Advance Rulings", "Transfer Pricing", "BEPS", "Tax Treaties and Model Conventions", "Latest International Tax Developments"], "idt": ["Supply under GST", "Charge of GST", "Place of Supply", "Exemptions from GST", "Time of Supply", "Value of Supply", "Input Tax Credit", "Registration", "Tax Invoice, Credit and Debit Notes", "Accounts and Records", "E-way Bill", "Payment of Tax", "Electronic Commerce Transactions", "Returns", "Import and Export under GST", "Refunds under GST", "Job Work", "Assessment and Audit", "Inspection, Search, Seizure and Arrest", "Demands and Recovery", "Liability, Offences and Penalties", "GST Appeals and Revision", "GST Advance Ruling and Miscellaneous", "Customs: Levy and Exemptions", "Customs: Types of Duty", "Customs: Classification of Goods", "Customs: Valuation", "Customs: Importation and Exportation", "Customs: Warehousing", "Customs: Refund", "Foreign Trade Policy"], "ibs": ["Company Law", "Securities Laws", "Economic Laws: FEMA, FCRA, IBC", "Strategic Cost and Performance Management", "Strategic Management", "Case study practice"]};
 function addSyllabus(c,s){const T=c.topics[s]||(c.topics[s]=[]),have=new Set(T.map(x=>x.t.toLowerCase()));let n=0;SYL[s].forEach(x=>{if(!have.has(x.toLowerCase())){T.push({id:uid(),t:x,d:[0,0,0],done:[false,false,false]});n++}});return n}
-function caData(){const c=S.ca||(S.ca={});c.start=c.start||'2026-12-29';c.days=c.days||JSON.parse(JSON.stringify(CADEF));c.topics=c.topics||{};c.done=c.done||{};if(!c.syl){Object.keys(SYL).forEach(s=>{addSyllabus(c,s)});c.syl=1;save()}return c}
+function caData(){const c=S.ca||(S.ca={});c.start=c.start||'2026-12-29';c.days=c.days||JSON.parse(JSON.stringify(CADEF));c.topics=c.topics||{};c.done=c.done||{};c.from=c.from||{};if(!c.syl){Object.keys(SYL).forEach(s=>{addSyllabus(c,s)});c.syl=1;save()}return c}
 const caDate=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-function caPlan(){const c=caData(),out={};let d=new Date(c.start+'T12:00'),total=0;
- for(let r=0;r<3;r++)SUBS.forEach(([s])=>{const n=c.days[s][r];out[s+':'+r]={from:d,n};d=addDays(d,n);total+=n});
- return {out,total,end:addDays(d,-1)}}
+function caPlan(){const c=caData(),out={},used={};let d=new Date(c.start+'T12:00'),total=0,end=addDays(d,-1),clash=false;
+ for(let r=0;r<3;r++)SUBS.forEach(([s])=>{const k=s+':'+r,n=c.days[s][r],own=c.from[k];if(own&&n)d=new Date(own+'T12:00');out[k]={from:d,n,own:!!own};
+  for(let i=0;i<n;i++){const x=dk(addDays(d,i));if(used[x])clash=true;used[x]=1}
+  if(n){const last=addDays(d,n-1);if(last>end)end=last}d=addDays(d,n);total+=n});
+ return {out,total,end,clash}}
 function caProg(s,r){const c=caData(),n=c.days[s][r],dn=c.done[s+':'+r]||{},T=c.topics[s]||[];
  return {n,days:Object.keys(dn).filter(k=>dn[k]&&+k<=n).length,topics:T.length,top:T.filter(t=>t.done[r]).length}}
+function renderDots(){const c=caData();$('#subDots').innerHTML=SUBS.map(([s,name,t])=>{let done=0,all_=0;const rows=[0,1,2].map(r=>{const n=c.days[s][r];if(!n)return '';const dn=c.done[s+':'+r]||{};let d='';for(let i=1;i<=n;i++){if(dn[i])done++;d+=`<i class="${dn[i]?'on':''}" title="Day ${i}"></i>`}all_+=n;return `<div class="sdrev"><small>R${r+1}</small><div class="sdots">${d}</div></div>`}).join('');
+ return `<div class="sdrow" style="--c:var(--${t})"><p><b>${name}</b><small>${done}/${all_} days</small></p>${rows}</div>`}).join('')}
 function renderCA(){const c=caData(),P=caPlan();if(!c.days[caSub][caRev])caRev=c.days[caSub].findIndex(n=>n>0);if(caRev<0)caRev=0;
  $('#caStart').value=c.start;
  const late=P.end>=new Date(2027,4,3,0,0);
- $('#caSum').innerHTML=`${P.total} days · ends <b>${caDate(P.end)} ${P.end.getFullYear()}</b> · `+(late?'<span class="warn">runs into the exams from 3 May</span>':`${Math.round((new Date(2027,4,3,12)-P.end)/864e5)-1} spare day(s) before 3 May`);
- $('#caTab').innerHTML=`<tr><th>Subject</th>${RV.map(x=>`<th>${x}</th>`).join('')}</tr>`+SUBS.map(([s,n])=>`<tr><th>${n}</th>${[0,1,2].map(r=>{const x=P.out[s+':'+r];return `<td><input type="number" min="0" max="90" class="cain" data-cin="${s}:${r}" value="${x.n}" aria-label="${n} days, ${RV[r]}"><small>${x.n?caDate(x.from)+(x.n>1?' – '+caDate(addDays(x.from,x.n-1)):''):'–'}</small></td>`}).join('')}</tr>`).join('')+`<tr><th>Total</th>${[0,1,2].map(r=>`<th>${SUBS.reduce((a,[s])=>a+c.days[s][r],0)} days</th>`).join('')}</tr>`;
+ $('#caSum').innerHTML=(P.clash?'<span class="warn">Two subjects share some dates.</span> ':'')+`${P.total} days · ends <b>${caDate(P.end)} ${P.end.getFullYear()}</b> · `+(late?'<span class="warn">runs into the exams from 3 May</span>':`${Math.round((new Date(2027,4,3,12)-P.end)/864e5)-1} spare day(s) before 3 May`);
+ $('#caTab').innerHTML=`<tr><th>Subject</th>${RV.map(x=>`<th>${x}</th>`).join('')}</tr>`+SUBS.map(([s,n])=>`<tr><th>${n}</th>${[0,1,2].map(r=>{const x=P.out[s+':'+r];return `<td><input type="number" min="0" max="90" class="cain" data-cin="${s}:${r}" value="${x.n}" aria-label="${n} days, ${RV[r]}"><small>${x.n?'to '+caDate(addDays(x.from,x.n-1)):'–'}</small>${x.n?`<input type="date" class="cain cadate" data-cfrom="${s}:${r}" value="${dk(x.from)}" aria-label="${n} start date, ${RV[r]}">${x.own?`<button class="ghost tap" data-cauto="${s}:${r}">Auto</button>`:''}`:''}</td>`}).join('')}</tr>`).join('')+`<tr><th>Total</th>${[0,1,2].map(r=>`<th>${SUBS.reduce((a,[s])=>a+c.days[s][r],0)} days</th>`).join('')}</tr>`;
  $('#caCards').innerHTML=SUBS.map(([s,n,t])=>`<button class="cacard ${s===caSub?'on':''}" data-csub="${s}" style="--c:var(--${t})"><h3 style="margin:0 0 8px">${n}</h3>${[0,1,2].map(r=>{const p=caProg(s,r);if(!p.n)return '';return `<div style="font-size:13px">Rev ${r+1}: ${p.days}/${p.n} days${p.topics?` · ${p.top}/${p.topics} topics`:''}</div><div class="bar"><i style="width:${(p.topics?p.top/p.topics:p.days/p.n)*100}%"></i></div>`}).join('')}</button>`).join('');
  const name=SUBS.find(x=>x[0]===caSub)[1],T=c.topics[caSub]||[],n=c.days[caSub][caRev],from=P.out[caSub+':'+caRev].from,dn=c.done[caSub+':'+caRev]||{};
  $('#caName').textContent=name;
@@ -1278,7 +1287,8 @@ function renderCA(){const c=caData(),P=caPlan();if(!c.days[caSub][caRev])caRev=c
  $('#caUn').innerHTML=un.length?`<h4>Not planned yet (${un.length})</h4>`+un.map(t=>`<div class="caun"><span>${esc(t.t)}</span><button class="ghost tap" data-cedit="${esc(t.id)}">Rename</button><select class="cain" data-cas="${esc(t.id)}" aria-label="Day for ${esc(t.t)}"><option value="0">Pick a day</option>${opts}</select><button class="ghost tap" data-cdel="${esc(t.id)}">Delete</button></div>`).join(''):(T.length?'':'<p class="empty">Add your topics above, then give each one a day.</p>');
  $('#caDays').innerHTML=Array.from({length:n},(_,i)=>`<div class="caday"><button class="catick ${dn[i+1]?'on':''}" data-cday="${i+1}" aria-label="Day ${i+1} done">${dn[i+1]?'✓':''}</button><b>Day ${i+1}<br><small style="color:var(--iv3)">${caDate(addDays(from,i))}</small></b><div class="cachips">${T.filter(t=>t.d[caRev]===i+1).map(chipT).join('')||'<small style="color:var(--iv3)">No topics yet</small>'}</div></div>`).join('')}
 $('#v-ca').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const D=t.dataset,c=caData(),T=c.topics[caSub]||(c.topics[caSub]=[]),find=id=>T.find(x=>x.id===id);
- if(D.csub)caSub=D.csub;else if(D.crev)caRev=+D.crev;
+ if(D.cauto)delete c.from[D.cauto];
+ else if(D.csub)caSub=D.csub;else if(D.crev)caRev=+D.crev;
  else if(D.cday){const k=caSub+':'+caRev,d=c.done[k]||(c.done[k]={});d[D.cday]=!d[D.cday]}
  else if(D.ctop){const x=find(D.ctop);x.done[caRev]=!x.done[caRev]}
  else if(D.cun)find(D.cun).d[caRev]=0;
@@ -1292,6 +1302,7 @@ $('#v-ca').addEventListener('click',e=>{const t=e.target.closest('button');if(!t
  save();renderCA();blip(600,.05)});
 $('#v-ca').addEventListener('change',e=>{const t=e.target,c=caData();
  if(t.id==='caStart'){if(!t.value)return;c.start=t.value}
+ else if(t.dataset.cfrom){if(t.value)c.from[t.dataset.cfrom]=t.value;else delete c.from[t.dataset.cfrom]}
  else if(t.dataset.cin){const [s,r]=t.dataset.cin.split(':');c.days[s][+r]=Math.max(0,Math.min(90,parseInt(t.value)||0))}
  else if(t.dataset.cas){const x=(c.topics[caSub]||[]).find(y=>y.id===t.dataset.cas);x.d[caRev]=+t.value}
  else return;
@@ -1335,7 +1346,7 @@ function occurrences(e){const s=e.start.d,lo=new Date(2026,11,1),hi=new Date(202
  return out}
 function importIcs(text){const ev=readIcs(text);if(!ev.length){toast('No events found in that file');return}
  if(S.sample)clearSample();Object.keys(S.blocks).forEach(k=>S.blocks[k]=S.blocks[k].filter(b=>!b.id.startsWith('ics')));
- let n=0;ev.forEach(e=>occurrences(e).forEach(d=>{const k=dk(mon(d));(S.blocks[k]||(S.blocks[k]=[])).push({id:'ics'+uid(),t:e.t||'Event',d:(d.getDay()+6)%7,h:e.start.timed?d.getHours()+d.getMinutes()/60:null,dur:e.end&&e.start.timed?Math.max(15,(e.end.d-e.start.d)/6e4):60,c:'t2',done:false});n++}));
+ let n=0;ev.forEach(e=>occurrences(e).forEach(d=>{const od=e.start.timed&&d.getHours()<4?addDays(d,-1):d,k=dk(mon(od));(S.blocks[k]||(S.blocks[k]=[])).push({id:'ics'+uid(),t:e.t||'Event',d:(od.getDay()+6)%7,h:e.start.timed?d.getHours()+d.getMinutes()/60:null,dur:e.end&&e.start.timed?Math.max(15,(e.end.d-e.start.d)/6e4):60,c:'t2',done:false});n++}));
  save();renderWeek();toast(n+' events added to My week')}
 
 /* ===== food log ===== */
@@ -1359,11 +1370,20 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-tool]');if
 if(!S.themeV2){S.wv='drive';S.themeV2=1}
 applyWorld();applyBg();
 
+/* ===== pick a day ===== */
+function setDay(k){const max=REAL;if(k>max)k=max;const d=new Date(k+'T12:00');TODAY=k;now=k===REAL?shifted():d;WEEK=dk(mon(d));todayIdx=(d.getDay()+6)%7;seed();
+ $('#todayDate').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});$('#stepRing').dataset.p=0}
+function syncPicker(){const past=TODAY!==REAL;$$('.dayin').forEach(i=>{i.value=TODAY;i.max=REAL});$$('.daynote').forEach(n=>n.textContent=past?'Editing a past day':'');$$('[data-tool=dtoday],[data-tool=dnext]').forEach(b=>b.disabled=!past)}
+function goDay(k){const y=window.scrollY;setDay(k);show();window.scrollTo({top:y})}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tool]');if(!t)return;const k=t.dataset.tool;if(k==='dprev'||k==='dnext')goDay(dk(addDays(new Date(TODAY+'T12:00'),k==='dprev'?-1:1)));if(k==='dtoday')goDay(REAL)});
+document.addEventListener('change',e=>{const t=e.target;if(t.classList.contains('dayin')&&t.value)goDay(t.value)});
+const newDay=()=>{if(dk(shifted())!==REAL)location.reload()};setInterval(newDay,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)newDay()});
+
 /* routing */
 const VIEWS=['ca','home','today','week','work','goals','chapters','wheel','story'];let curCh=1,played=false;
 function show(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
  $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
- if(v==='ca')renderCA();if(v==='week')renderWeek();if(v==='food')renderFood();if(v==='work')renderWork();
+ if(v!=='today'&&v!=='work'&&TODAY!==REAL)setDay(REAL);syncPicker();if(v==='home')renderDots();if(v==='ca')renderCA();if(v==='week')renderWeek();if(v==='food')renderFood();if(v==='work')renderWork();
  if(v==='home'){renderBig4();renderPixels();if(!played){played=true;setTimeout(playCollage,250)}}
  if(v==='today')renderToday();if(v==='goals')renderGoals();if(v==='chapters')renderChaps(curCh);if(v==='wheel')renderWheel();
  window.scrollTo({top:0})}
