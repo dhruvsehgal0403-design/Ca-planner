@@ -353,7 +353,7 @@ input::placeholder,textarea::placeholder{color:var(--iv3)}
 .cal .col.td{background-color:rgba(255,255,255,.08)}
 .cal .col.off::after{content:"Day off ☀";position:absolute;inset:0;display:grid;place-items:start center;padding-top:10px;font-size:12px;font-weight:600;color:var(--iv2);background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 8px,transparent 8px 16px);pointer-events:none}
 .blk{position:absolute;border-radius:12px;padding:5px 8px;font-size:12px;line-height:1.2;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 75%,#fff),color-mix(in srgb,var(--c) 40%,transparent));border:1px solid color-mix(in srgb,var(--c) 55%,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 0 18px color-mix(in srgb,var(--c) 50%,transparent);color:var(--deep);transition:box-shadow .25s,opacity .3s;animation:pop .45s cubic-bezier(.34,1.56,.64,1) backwards;z-index:2}
-.blk b{display:block;font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:14px}
+.blk b{display:block;font-weight:700;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .blk small{opacity:.85;font-weight:600}
 .blk.drag{z-index:30;cursor:grabbing;box-shadow:0 0 0 2px #fff,0 16px 30px -8px rgba(var(--sh),.6),0 0 30px var(--c)}
 .blk.done{opacity:.5}.blk.done b{text-decoration:line-through}
@@ -492,7 +492,7 @@ textarea.cain{width:100%;box-sizing:border-box;min-height:90px}
 .cachip button{background:none;border:0;color:inherit;cursor:pointer;font:inherit;padding:0 2px}
 .cachip.done span{text-decoration:line-through;opacity:.6}
 .caun{display:flex;gap:8px;align-items:center;padding:6px 0;flex-wrap:wrap}.caun span{flex:1;min-width:140px}
-.warn{color:#ffd27a;font-weight:500}
+.warn{color:#ffd27a;font-weight:500}.tgrid>[hidden]{display:none!important}#v-work #sess,#v-work #exs,#v-work #exSub,#v-work #exChip,#v-work .stack,#v-work .resetrow{display:none!important}
 @media(max-width:600px){.caday{grid-template-columns:auto minmax(0,1fr)}.caday .cachips{grid-column:1/3}}
 </style>
 </head>
@@ -552,7 +552,6 @@ textarea.cain{width:100%;box-sizing:border-box;min-height:90px}
   <a href="#ca" data-v="ca" style="--c:var(--t4)"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5zM6 11.5V17q6 4 12 0v-5.5"/></svg></span>CA plan</a>
   <a href="#today" data-v="today" style="--c:var(--t1)"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2 12h2.5M19.5 12H22M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg></span>Today</a>
   <a href="#week" data-v="week" style="--c:var(--t2)"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M9 4v17M15 4v17M3 10h18"/></svg></span>My week</a>
-  <a href="#food" data-v="food" style="--c:var(--t7)"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 11h18a9 9 0 01-18 0zM9 7.5c0-2 2-2 2-4M14 7.5c0-2 2-2 2-4"/></svg></span>Food</a>
   <a href="#work" data-v="work" style="--c:var(--t6)"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg></span>Workouts</a>
   <a href="#goals" data-v="goals" style="--c:var(--t5)"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg></span>Goals</a>
   <a href="#chapters" data-v="chapters" style="--c:var(--t3)"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Chapters</a>
@@ -590,16 +589,17 @@ textarea.cain{width:100%;box-sizing:border-box;min-height:90px}
     </div>
   </div>
   <div class="big4" id="big4"></div>
-  <div class="glass yp tc" style="--c:var(--t2)"><div class="row" style="justify-content:space-between;gap:10px"><div><h3>My year in pixels</h3><p class="sub" style="font-size:15px;margin-top:4px">Every day lights up as I tick off my habits.</p></div><span class="chip" id="ypN"></span></div><div class="ypm" id="ypm"></div><div class="ypg" id="ypg"></div><div class="yleg">Quiet <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> All 7</div></div>
+  <div class="glass yp tc" style="--c:var(--t2)"><div class="row" style="justify-content:space-between;gap:10px"><div><h3>My year in pixels</h3><p class="sub" style="font-size:15px;margin-top:4px">Every day lights up as I tick off my habits.</p></div><span class="chip" id="ypN"></span></div><div class="ypm" id="ypm"></div><div class="ypg" id="ypg"></div><div class="yleg">Quiet <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> All 4</div></div>
 </section>
 <section class="view" id="v-ca">
   <div class="head"><div><div class="kick">May 2027 attempt · three revisions</div><h1>My CA plan</h1></div><div class="tools"><button class="ghost tap" data-tool="backup">Back up</button></div></div>
   <div class="glass card tc" style="--c:var(--t4)"><div class="ttl"><h3>Days per subject</h3><em>Change any number or the start date</em></div>
     <p>Start <input type="date" class="cain" id="caStart"> <span id="caSum"></span></p><div style="overflow-x:auto"><table class="catab" id="caTab"></table></div></div>
+  <p class="tools" style="margin-top:14px"><button class="btn tap" id="caIcs">Add my plan to Calendar</button></p>
   <div class="cagrid" id="caCards"></div>
   <div class="glass card tc" style="--c:var(--t2);margin-top:18px"><div class="ttl"><h3 id="caName"></h3><em>Subject planner</em></div>
     <textarea class="cain" id="caNew" placeholder="Add topics, one per line" aria-label="Add topics, one per line"></textarea>
-    <p class="tools"><button class="btn tap" id="caAdd">Add topics</button></p>
+    <p class="tools"><button class="btn tap" id="caAdd">Add topics</button><button class="ghost tap" id="caSyl">Add missing syllabus topics</button></p>
     <div class="filters" id="caRevs"></div>
     <p class="tools"><button class="ghost tap" id="caSpread">Spread unplanned topics across days</button></p>
     <div id="caUn"></div><div id="caDays"></div></div>
@@ -608,7 +608,7 @@ textarea.cain{width:100%;box-sizing:border-box;min-height:90px}
   <div class="head"><div><div class="kick" id="todayDate">Today</div><h1>Today + this week</h1></div><div class="medals" id="medals" aria-label="Medals this week"></div></div>
   <div class="tgrid">
     <div class="glass card c12 mind">
-      <div><h3>My day today</h3><p class="lbl">Each glowing block is a habit done. 7 a day.</p><div class="pix" id="pix"></div><div class="pixd" id="pixd"></div><div class="pixleg"><span style="--c:var(--t1)">Water</span><span style="--c:var(--t2)">Sleep</span><span style="--c:var(--t3)">Steps</span><span style="--c:var(--t4)">Study</span><span style="--c:var(--t5)">Resets</span><span style="--c:var(--t6)">No phone</span><span style="--c:var(--t7)">Journal</span></div></div>
+      <div><h3>My day today</h3><p class="lbl">Each glowing block is a habit done. 4 a day.</p><div class="pix" id="pix"></div><div class="pixd" id="pixd"></div><div class="pixleg"><span style="--c:var(--t1)">Water</span><span style="--c:var(--t2)">Sleep</span><span style="--c:var(--t4)">Study</span><span style="--c:var(--t3)">Brushing</span></div></div>
       <div><p class="lbl">Today's glow</p><div class="big dot" id="glowPct">0<small>%</small></div><svg class="wave" id="glowWave" viewBox="0 0 200 34" preserveAspectRatio="none"></svg></div>
       <div><p class="lbl">This week</p><div class="big dot" id="weekMed">0<small>of 7 medals</small></div><div class="segs" id="weekSegs"></div></div>
     </div>
@@ -630,23 +630,24 @@ textarea.cain{width:100%;box-sizing:border-box;min-height:90px}
       <div class="row" style="gap:10px"><svg class="flame" id="flame" viewBox="0 0 48 48"><use href="#i-flame"/></svg><div class="stat dot" style="font-size:60px"><span id="stNum">0</span><small id="stUnit">days</small></div></div>
       <p class="sub" id="stNext" style="font-size:14px;margin-top:4px"></p><div class="segs" id="stSegs"></div><div class="mstones"><span>1d</span><span>3d</span><span>7d</span><span>14d</span><span>30d</span></div>
       <button class="btn tap" id="postBtn" style="margin-top:14px;width:100%;justify-content:center">I hit 10 hours today</button></div>
-    <div class="glass card c5 tc" style="--c:var(--t5)"><div class="ttl"><svg class="i3" viewBox="0 0 48 48"><g transform="rotate(-35 24 24)"><rect x="4" y="15" width="40" height="18" rx="9" fill="url(#gP)"/><path d="M24 15h11a9 9 0 010 18H24z" fill="url(#gR)"/><rect x="9" y="18" width="11" height="3.4" rx="1.7" fill="#fff" opacity=".9"/></g></svg><h3>Daily resets</h3><span class="chip" id="suppChip"></span></div>
+    <div class="glass card c5 tc" style="--c:var(--t5)" hidden><div class="ttl"><svg class="i3" viewBox="0 0 48 48"><g transform="rotate(-35 24 24)"><rect x="4" y="15" width="40" height="18" rx="9" fill="url(#gP)"/><path d="M24 15h11a9 9 0 010 18H24z" fill="url(#gR)"/><rect x="9" y="18" width="11" height="3.4" rx="1.7" fill="#fff" opacity=".9"/></g></svg><h3>Daily resets</h3><span class="chip" id="suppChip"></span></div>
       <div class="meta"><em style="font-style:normal;color:var(--iv2);font-size:14px" id="suppTx">0 of 3 today</em></div>
       <div class="pills" id="pills"></div></div>
-    <div class="glass card c4 tc" style="--c:var(--t3)"><div class="ttl"><svg class="i3"><use href="#i-shoe"/></svg><h3>Steps</h3><span class="chip" id="stepChip"></span></div>
+    <div class="glass card c4 tc" style="--c:var(--t3)" hidden><div class="ttl"><svg class="i3"><use href="#i-shoe"/></svg><h3>Steps</h3><span class="chip" id="stepChip"></span></div>
       <div class="meta"><em style="font-style:normal;color:var(--iv2);font-size:14px">Goal 10,000 · tap + for 1,000</em></div>
       <div class="row"><svg class="ring" id="stepRing" viewBox="0 0 150 150"></svg><div><div class="stat dot" id="stepNum" style="font-size:40px">0</div><p class="sub" style="margin:4px 0 12px;font-size:15px">steps today</p><div class="pm"><button id="stepMinus" aria-label="Remove 1,000 steps">−</button><button class="plus" id="stepPlus" aria-label="Add 1,000 steps">+</button></div></div></div></div>
-    <div class="glass card c3 tc" style="--c:var(--t4)"><div class="ttl"><svg class="i3"><use href="#i-book"/></svg><h3>Study hours</h3><span class="chip" id="rdChip"></span></div>
+    <div class="glass card c4 tc" style="--c:var(--t4)"><div class="ttl"><svg class="i3"><use href="#i-book"/></svg><h3>Study hours</h3><span class="chip" id="rdChip"></span></div>
       <div class="reader"><div class="pm"><button id="rdMinus" aria-label="One hour less">−</button></div><div class="mid"><div class="stat dot" id="rdNum">0</div><p class="sub" style="margin-top:2px;font-size:14px">hours today</p></div><div class="pm"><button class="plus" id="rdPlus" aria-label="One more hour">+</button></div></div>
       <div class="slider"><i id="rdBar"></i><b id="rdKnob"></b></div>
       <div class="row" style="justify-content:space-between;gap:8px"><span class="sub" style="margin:0;font-size:14px">Goal 10 h · 12 stretch</span><button class="ghost tap" id="rdPlus5" aria-label="Two more hours">+2 hours</button></div></div>
-    <div class="glass card c6 tc" style="--c:var(--t6)"><div class="ttl"><svg class="i3" viewBox="0 0 56 40"><use href="#i-dumb"/></svg><h3>Gym this week</h3><span class="chip" id="gymChip"></span></div>
+    <div class="glass card c8 tc" style="--c:var(--t6)"><div class="ttl"><svg class="i3" viewBox="0 0 56 40"><use href="#i-dumb"/></svg><h3>Gym this week</h3><span class="chip" id="gymChip"></span></div>
       <div class="meta"><em style="font-style:normal;color:var(--iv2);font-size:14px" id="gymTx">0 of 4</em></div>
       <div class="dumbs" id="dumbs"></div>
       
       <div class="days" id="days" style="display:none"></div></div>
-    <div class="glass card c6 tc" style="--c:var(--t3)"><div class="ttl"><svg class="i3"><use href="#i-lotus"/></svg><h3>Calm habits</h3><span class="chip" id="calmChip"></span></div>
+    <div class="glass card c6 tc" style="--c:var(--t3)" hidden><div class="ttl"><svg class="i3"><use href="#i-lotus"/></svg><h3>Calm habits</h3><span class="chip" id="calmChip"></span></div>
       <div class="grid" style="gap:10px" id="calm"></div></div>
+    <div class="glass card c12 tc" style="--c:var(--t3)"><div class="ttl"><svg class="i3"><use href="#i-check"/></svg><h3>Brushing</h3><span class="chip" id="brChip"></span></div><div class="grid" style="gap:10px" id="brush"></div></div>
     <div class="glass card c6 three tc" style="--c:var(--t7)"><div class="ttl"><svg class="i3"><use href="#i-check"/></svg><h3>My 3 for today</h3></div>
       <div class="grid" style="gap:10px" id="three"></div></div>
     <div class="glass card c6 three tc" style="--c:var(--t1)"><div class="ttl"><svg class="i3"><use href="#i-cal"/></svg><h3>This week</h3><span class="chip" id="weekTx"></span></div>
@@ -659,7 +660,7 @@ textarea.cain{width:100%;box-sizing:border-box;min-height:90px}
 </section>
 <section class="view" id="v-week">
   <div class="head"><div><div class="kick" id="wkRange">This week</div><h1>My week</h1></div><div class="wknav"><button class="pm1 tap" id="wkPrev" aria-label="Previous week">‹</button><span class="pill" id="wkLbl">This week</span><button class="pm1 tap" id="wkNext" aria-label="Next week">›</button></div></div>
-  <div class="glass qa tc"><svg class="i3"><use href="#i-think"/></svg><input id="qa" placeholder="Type it like I'd say it · gym every mon tue thu fri 7am" autocomplete="off" aria-label="Add to my week"><button class="btn tap" id="qaBtn">Add ✦</button></div>
+  <div class="glass qa tc"><svg class="i3"><use href="#i-think"/></svg><button class="ghost tap" data-tool="icsin">Import calendar</button><input type="file" id="icsFile" accept=".ics,text/calendar" hidden><input id="qa" placeholder="Type it like I'd say it · gym every mon tue thu fri 7am" autocomplete="off" aria-label="Add to my week"><button class="btn tap" id="qaBtn">Add ✦</button></div>
   <div class="glass calw"><div class="cal" id="cal"></div></div>
   <p class="calhint">Tap a block to tick it off · drag it to move it · ↻ repeats every week</p>
   <div class="tgrid" style="margin-top:18px">
@@ -676,14 +677,17 @@ textarea.cain{width:100%;box-sizing:border-box;min-height:90px}
     <div class="glass card c12 tc" style="--c:var(--t3)"><div class="ttl"><span class="emo">🗓️</span><h3>My meal plan</h3><em id="mealCount"></em></div><div class="mwrap"><div class="mgrid" id="mgrid"></div></div></div>
     <div class="glass card c12 tc" style="--c:var(--t1)"><div class="ttl"><span class="emo">🛒</span><h3>Shopping list</h3><span class="chip" id="groChip"></span><em>Builds itself from my plan</em></div><div class="gro" id="gro"></div><div class="addrow"><input id="groIn" placeholder="Add an item" aria-label="Add a shopping item"><button class="ghost tap" id="groAdd">Add</button></div></div>
   </div>
+  <div class="glass card tc" style="--c:var(--t3);margin-top:18px"><div class="ttl"><h3>From Healthify</h3><em id="flSum"></em></div>
+    <textarea class="cain" id="flIn" placeholder="One meal per line&#10;Lunch: chicken rice, 550 kcal, 35 g protein" aria-label="Meals, one per line"></textarea>
+    <p class="tools"><button class="btn tap" data-tool="fladd">Add today's meals</button><button class="ghost tap" data-tool="flfile">Import CSV file</button></p><input type="file" id="flFile" accept=".csv,text/csv" hidden><div id="flList"></div></div>
   <div class="resetrow"><button class="ghost tap" id="clearFood">Clear the meal plan (for a new take)</button></div>
 </section>
 <section class="view" id="v-work">
-  <div class="head"><div><div class="kick">Starter plan · log in Strong, then import here</div><h1>Workouts</h1></div><div class="topright"><div class="wdots" id="wdots"></div><span class="pill" id="wPill"></span><button class="btn tap" id="strongBtn">Import from Strong</button><input type="file" id="strongFile" accept=".csv,text/csv" hidden></div></div>
+  <div class="head"><div><div class="kick">One tap when I am done</div><h1>Workouts</h1></div><div class="topright"><div class="wdots" id="wdots"></div><span class="pill" id="wPill"></span><button class="btn tap" id="strongBtn">Import from Strong</button><input type="file" id="strongFile" accept=".csv,text/csv" hidden></div></div>
   <div class="glass card tc" style="--c:var(--t6);margin-bottom:18px"><div class="ttl"><h3>From Strong</h3><em id="strongSum"></em></div><div id="strongList" class="grid" style="gap:8px"></div></div>
   <div class="sess" id="sess"></div>
   <div class="tgrid" style="margin-top:18px">
-    <div class="glass card c8 tc" id="exCard" style="--c:var(--t6)"><div class="ttl"><svg class="i3" viewBox="0 0 56 40"><use href="#i-dumb"/></svg><h3 id="exT"></h3><span class="chip" id="exChip"></span></div><div class="meta"><em id="exSub" style="font-style:normal;color:var(--iv2);font-size:14px"></em></div><div class="exs" id="exs"></div>
+    <div class="glass card c12 tc" id="exCard" style="--c:var(--t6)"><div class="ttl"><svg class="i3" viewBox="0 0 56 40"><use href="#i-dumb"/></svg><h3 id="exT"></h3><span class="chip" id="exChip"></span></div><div class="meta"><em id="exSub" style="font-style:normal;color:var(--iv2);font-size:14px"></em></div><div class="exs" id="exs"></div>
       <button class="btn tap" id="finishW" style="margin-top:16px;width:100%;justify-content:center">Finish workout ✦</button><p class="sub" style="font-size:13px;margin-top:8px;text-align:center">Finishing adds a session to Today's gym card.</p></div>
     <div class="c4 stack">
       <div class="glass card tc" style="--c:var(--t3)"><div class="ttl"><svg class="i3"><use href="#i-timer"/></svg><h3>Rest timer</h3></div><svg class="restring" id="restRing" viewBox="0 0 180 180"></svg><p class="sub" id="restTx" style="text-align:center;font-size:14px;margin-top:6px"></p><div class="rests" id="rests"></div><div style="margin-top:12px" id="autoWrap"></div></div>
@@ -716,7 +720,7 @@ textarea.cain{width:100%;box-sizing:border-box;min-height:90px}
       <h3>Who I'm becoming</h3><p class="quote">1% better, every day.</p>
       <h3>What I'm doing differently</h3>
       <div class="lst">
-        <div class="swap"><span class="x">Mental exhaustion</span><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M2 7h17M14 2l5 5-5 5"/></svg><span>Three short resets a day</span></div>
+        <div class="swap"><span class="x">Mental exhaustion</span><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M2 7h17M14 2l5 5-5 5"/></svg><span>Stop on time and sleep</span></div>
         <div class="swap"><span class="x">Running on empty</span><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M2 7h17M14 2l5 5-5 5"/></svg><span>7 h sleep, protected</span></div>
         <div class="swap"><span class="x">All or nothing</span><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M2 7h17M14 2l5 5-5 5"/></svg><span>10 h is a full day</span></div>
       </div></div>
@@ -754,7 +758,7 @@ const GOALS=[
  {id:'hop',area:'hop',title:'All-India rank in CA Final',how:'May 2027. Cover it, revise it, test it.',art:['AIR','CA Final · May 2027'],ms:['Full syllabus + first revision','Mocks, then sit the May exams','Get my result, choose the next step','Start what comes next']},
  {id:'ig',area:'content',title:'10 hours of study a day',how:'10 is a full win. 12 is a bonus. Until the May exams.',art:['10h','a day · 12 on strong days'],ms:['10 h on most days','Hold it to the last paper',null,null]},
  {id:'brand',area:'body',title:'A good physique',how:'Gym 4 days a week, one hour each.',art:['💪','4 × 1 hour a week'],ms:['12 weeks without dropping the habit','Keep lifting through exams','Heavier on my main lifts','A physique I am happy with']},
- {id:'save',area:'mind',title:'Protect my head',how:'7 hours of sleep and three short resets a day.',art:['7h','sleep a night'],ms:['7 h sleep on most nights','Sleep held through exam month','A real recovery after exams','A year without burning out']},
+ {id:'save',area:'mind',title:'Protect my head',how:'7 hours of sleep, protected.',art:['7h','sleep a night'],ms:['7 h sleep on most nights','Sleep held through exam month','A real recovery after exams','A year without burning out']},
  {id:'body',area:'body',title:'Show up at the gym',how:'Counted from my gym card or my Strong import.',art:['4×','a week'],auto:'gym'}];
 const COLLAGE=[
  {art:['AIR','rank'],t:'CA Final rank',x:3,y:5,w:27,h:40,r:-7},
@@ -773,7 +777,9 @@ let S={v:3,days:{},weeks:{},ms:{},cnt:{},wheel:{},posted:[],sound:true,world:'ro
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=Object.assign(S,j)}catch(e){}
 const day=()=>S.days[TODAY]||(S.days[TODAY]={water:0,sleep:null,steps:0,read:0,supp:{},nophone:false,journal:false,three:null});
 const wk=()=>S.weeks[WEEK]||(S.weeks[WEEK]={gym:0,off:null,date:false,focus:null});
-function ensure(){S.blocks=S.blocks||{};S.rec=S.rec||[];S.recDone=S.recDone||{};S.later=S.later||[];S.meals=S.meals||{};S.groc=S.groc||{};S.diet=S.diet||'all';S.kg=S.kg||{};S.wdone=S.wdone||{}}
+const SCHED=[['breakfast','Breakfast',11,60,'t7'],['study1','Study 1',12,240,'t1'],['lunch','Lunch',16,60,'t7'],['study2','Study 2',17,240,'t4'],['gym','Gym',21,60,'t6',[0,1,3,4]],['dinner','Dinner',22,60,'t7'],['call','Call',23,60,'t5'],['study3','Study 3',0,240,'t2']];
+function addSchedule(){if(S.sched)return;const old=['sgym','sdw','ss1','ss2','ss3'];S.rec=S.rec.filter(r=>!old.includes(r.id));SCHED.forEach(([id,t,h,dur,c,days])=>{const i='sch-'+id;if(!S.rec.some(r=>r.id===i))S.rec.push({id:i,t,days:days||[0,1,2,3,4,5,6],h,dur,c})});S.sched=1}
+function ensure(){S.blocks=S.blocks||{};S.rec=S.rec||[];S.recDone=S.recDone||{};S.later=S.later||[];S.meals=S.meals||{};S.groc=S.groc||{};S.diet=S.diet||'all';S.kg=S.kg||{};S.wdone=S.wdone||{};addSchedule()}
 function seed(){ensure();if(!day().three)day().three=[{t:'',d:false},{t:'',d:false},{t:'',d:false}];
  if(!wk().focus)wk().focus=[{t:'Gym 4 times',d:false,auto:'gym'},{t:'',d:false},{t:'',d:false}]}
 seed();
@@ -866,21 +872,22 @@ function renderGym(){const w=wk();$('#dumbs').innerHTML=[0,1,2,3].map(i=>`<butto
  $('#gymTx').textContent=w.gym+' of 4 sessions';chip($('#gymChip'),w.gym/4,'4 of 4');
  $('#days').innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,i)=>`<button class="${w.off===i?'on':''}" data-off="${i}">${d}</button>`).join('')}
 function chk(id,label,done,sub=''){return `<button class="chk tap ${done?'done':''}" data-c="${id}"><span class="box">${CHECK}</span><span class="t">${esc(label)}${sub?`<small style="display:block;color:var(--iv3);font-size:13px">${esc(sub)}</small>`:''}</span></button>`}
-function renderCalm(){$('#calm').innerHTML=chk('nophone','No-phone morning',day().nophone,'First hour without scrolling')+chk('journal','Journaled today',day().journal)+chk('date','Talked to someone I trust',wk().date,'Once a week, about how I am really doing');
+function renderBrush(){const d=day();$('#brush').innerHTML=chk('brushAm','Brushed in the morning',d.brushAm)+chk('brushPm','Brushed at night',d.brushPm);chip($('#brChip'),((d.brushAm?1:0)+(d.brushPm?1:0))/2,'Both done')}
+function renderCalm(){renderBrush();$('#calm').innerHTML=chk('nophone','No-phone morning',day().nophone,'First hour without scrolling')+chk('journal','Journaled today',day().journal)+chk('date','Talked to someone I trust',wk().date,'Once a week, about how I am really doing');
  chip($('#calmChip'),[day().nophone,day().journal,wk().date].filter(Boolean).length/3,'All calm')}
 function listHTML(arr,kind){return arr.map((x,i)=>{const done=x.auto==='gym'?wk().gym>=4:x.d;return `<div class="chk ${done?'done':''}"><span class="box" data-k="${kind}" data-i="${i}" role="checkbox" tabindex="0" aria-checked="${!!done}">${CHECK}</span><input id="${kind}-${i}" value="${esc(x.t)}" placeholder="Add something" data-k="${kind}" data-i="${i}" ${x.auto?'readonly':''}></div>`}).join('')}
 function renderLists(){$('#three').innerHTML=listHTML(day().three,'three');$('#week').innerHTML=listHTML(wk().focus,'week');
  const a=mon(now),b=new Date(a);b.setDate(a.getDate()+6);$('#weekTx').textContent=a.getDate()+'–'+b.getDate()+' '+b.toLocaleDateString('en-GB',{month:'short'})}
-function dayScore(d){if(!d)return 0;return [d.water>=8,d.sleep>=7,d.steps>=10000,d.read>=10,d.supp&&d.supp.iron&&d.supp.c&&d.supp.pro,d.nophone,d.journal].filter(Boolean).length}
+function dayScore(d){if(!d)return 0;return [d.water>=8,d.sleep>=7,d.read>=10,d.brushAm&&d.brushPm].filter(Boolean).length}
 function renderMind(){const a=mon(now),L=['M','T','W','T','F','S','S'];let cols='',lbl='',med=0;
- for(let i=0;i<7;i++){const x=new Date(a);x.setDate(a.getDate()+i);const k=dk(x),sc=dayScore(S.days[k]),fl=dayFlags(S.days[k]),td=k===TODAY;if(sc>=5)med++;
-  cols+=`<div class="${td?'td':''}">${Array.from({length:7},(_,j)=>`<s class="${fl[j]?'on':''}" style="--c:var(--t${j+1})"></s>`).join('')}</div>`;lbl+=`<span class="${td?'td':''}">${L[i]}</span>`}
+ for(let i=0;i<7;i++){const x=new Date(a);x.setDate(a.getDate()+i);const k=dk(x),sc=dayScore(S.days[k]),fl=dayFlags(S.days[k]),td=k===TODAY;if(sc>=4)med++;
+  cols+=`<div class="${td?'td':''}">${Array.from({length:4},(_,j)=>`<s class="${fl[j]?'on':''}" style="--c:var(--t${[1,2,4,3][j]})"></s>`).join('')}</div>`;lbl+=`<span class="${td?'td':''}">${L[i]}</span>`}
  $('#pix').innerHTML=cols;$('#pixd').innerHTML=lbl;
- const p=Math.round(dayScore(day())/7*100);$('#glowPct').innerHTML=p+'<small>%</small>';
+ const p=Math.round(dayScore(day())/4*100);$('#glowPct').innerHTML=p+'<small>%</small>';
  let w='';for(let x=0;x<=200;x+=4){w+=(x?'L':'M')+x+' '+(17+Math.sin(x/9)*6*(.3+p/100)+Math.sin(x/4.3)*3*(p/100))}
  $('#glowWave').innerHTML=`<path d="${w}" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" filter="url(#glowS)"/>`;
  $('#weekMed').innerHTML=med+'<small>of 7 medals</small>';$('#weekSegs').innerHTML=Array.from({length:7},(_,i)=>`<i class="${i<med?'on':''}"></i>`).join('')}
-function renderMedals(){const a=mon(now);$('#medals').innerHTML='<span>Medals this week</span>'+['M','T','W','T','F','S','S'].map((l,i)=>{const x=new Date(a);x.setDate(a.getDate()+i);return `<div class="medal ${dayScore(S.days[dk(x)])>=5?'on':''}" title="5 of 7 daily habits = a medal">${l}</div>`}).join('');renderMind();renderHStreaks()}
+function renderMedals(){const a=mon(now);$('#medals').innerHTML='<span>Medals this week</span>'+['M','T','W','T','F','S','S'].map((l,i)=>{const x=new Date(a);x.setDate(a.getDate()+i);return `<div class="medal ${dayScore(S.days[dk(x)])>=4?'on':''}" title="All 4 daily habits = a medal">${l}</div>`}).join('');renderMind();renderHStreaks()}
 function renderToday(){renderWater();drawDial();renderSupp();renderSteps();renderRead();renderStreak();renderGym();renderCalm();renderLists();renderMedals();renderDump();renderCheck();renderSleepBars();renderLine();renderTodayCal()}
 
 /* goals */
@@ -930,7 +937,7 @@ const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const uid=()=>Math.random().toString(36).slice(2,9);
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
 function twoTap(t,lbl,fn){if(t.dataset.arm!=='1'){t.dataset.arm='1';t.textContent='Tap again to clear';setTimeout(()=>{t.dataset.arm='';t.textContent=lbl},3000);return}t.dataset.arm='';t.textContent=lbl;fn()}
-function dayFlags(d){return d?[d.water>=8,d.sleep>=7,d.steps>=10000,d.read>=10,!!(d.supp&&d.supp.iron&&d.supp.c&&d.supp.pro),!!d.nophone,!!d.journal]:[]}
+function dayFlags(d){return d?[d.water>=8,d.sleep>=7,d.read>=10,!!(d.brushAm&&d.brushPm)]:[]}
 
 /* words → calendar */
 const CATS=[[/gym|workout|\brun\b|yoga|pilates|walk|swim|lift|training|spin/,'t6'],[/date|husband|anniversary|love/,'t5'],[/lunch|dinner|breakfast|brunch|cook|grocer|meal|coffee/,'t7'],[/imd|lecture|study|mba|prework|statistics|exam|class/,'t2'],[/hop|deep work|build|launch|beta|code|ship|investor/,'t1'],[/film|reel|post|edit|content|shoot|record|script/,'t4'],[/call|mom|mum|dad|amma|appa|friend|family|birthday|dentist|doctor/,'t3']];
@@ -958,7 +965,7 @@ function parseLine(raw){
  return {t,days,rec,h,dur,wkOff}}
 
 /* week planner */
-let vw=0;const H0=6,H1=23,PH=36;
+let vw=0;const H0=0,H1=24,PH=36;
 const wkKey=()=>dk(addDays(mon(now),7*vw));
 const blocksOf=k=>S.blocks[k]||(S.blocks[k]=[]);
 function blocksFor(k){const out=(S.blocks[k]||[]).map(b=>Object.assign({},b));const rd=S.recDone||{};S.rec.forEach(r=>r.days.forEach(d=>out.push({id:r.id+':'+d,rid:r.id,t:r.t,d,h:r.h,dur:r.dur,c:r.c,rec:1,done:!!rd[k+':'+r.id+':'+d]})));return out}
@@ -990,9 +997,9 @@ function removeBlock(id){const k=wkKey();if(id.includes(':')){const [rid,od]=id.
 function addParsed(p,base){if(p.rec)S.rec.push({id:uid(),t:p.t,days:p.days,h:p.h,dur:p.dur,c:catOf(p.t)});else{const kk=p.wkOff?dk(addDays(mon(now),7*(base+1))):dk(addDays(mon(now),7*base));p.days.forEach(d=>blocksOf(kk).push({id:uid(),t:p.t,d,h:p.h,dur:p.dur,c:catOf(p.t)}))}}
 function quickAdd(){const inp=$('#qa'),v=inp.value.trim();if(!v){inp.focus();return}const p=parseLine(v);if(!p.days.length)p.days=[vw===0?todayIdx:0];
  addParsed(p,vw);inp.value='';save();renderWeek();blip(880,.1);burst($('#qaBtn'),16);toast('Added ✦ '+p.t+(p.days.length>1?' · '+p.days.length+' days':'')+(p.h!=null?' · '+fmtT(p.h):''))}
-function renderNums(k,a){let gl=0,sl=[],st=0,pg=0,md=0,ps=0;for(let i=0;i<7;i++){const x=dk(addDays(a,i)),d=S.days[x];if(d){gl+=d.water||0;if(d.sleep!=null)sl.push(d.sleep);st+=d.steps||0;pg+=d.read||0;if(dayScore(d)>=5)md++}if(S.posted.includes(x))ps++}
+function renderNums(k,a){let gl=0,sl=[],st=0,pg=0,md=0,ps=0;for(let i=0;i<7;i++){const x=dk(addDays(a,i)),d=S.days[x];if(d){gl+=d.water||0;if(d.sleep!=null)sl.push(d.sleep);st+=d.steps||0;pg+=d.read||0;if(dayScore(d)>=4)md++}if(S.posted.includes(x))ps++}
  const me=Object.values(S.meals[k]||{}).filter(c=>c.ate).length,gy=(S.weeks[k]&&S.weeks[k].gym)||0,av=sl.length?sl.reduce((p,q)=>p+q,0)/sl.length:null;
- const T=[[gl,'glasses of water','t1'],[av==null?'–':av.toFixed(1)+'h','average sleep','t2'],[st>=1000?(Math.round(st/100)/10)+'K':st,'steps','t3'],[pg,'study hours','t4'],[gy,'gym sessions','t6'],[me,'planned meals eaten','t7'],[ps,'10-hour days','t5'],[md,'daily medals','t4']];
+ const T=[[gl,'glasses of water','t1'],[av==null?'–':av.toFixed(1)+'h','average sleep','t2'],[pg,'study hours','t4'],[gy,'gym sessions','t6'],[ps,'10-hour days','t5'],[md,'daily medals','t4']];
  $('#nums').innerHTML=T.map(([n,l,c])=>`<div style="--c:var(--${c})"><b class="dot">${n}</b><small>${l}</small></div>`).join('')}
 function renderLater(){const L=S.later;$('#later').innerHTML=L.length?L.map(x=>`<div class="chk ${x.d?'done':''}"><button class="box" data-lt="${x.id}" aria-label="Tick off ${esc(x.t)}">${CHECK}</button><span class="t">${esc(x.t)}</span><button class="rm" data-lx="${x.id}" aria-label="Remove ${esc(x.t)}">×</button></div>`).join(''):'<p class="empty">Thoughts with no day land here.</p>';
  const dn=L.filter(x=>x.d).length;chip($('#laterChip'),L.length?dn/L.length:0,'All done');if(!L.length)$('#laterChip').textContent='Empty'}
@@ -1013,10 +1020,10 @@ function renderCheck(){const d=day(),ML=['Rough','Low','Okay','Good','Great'],EL
 function renderSleepBars(){const a=new Date(now.getFullYear(),now.getMonth(),now.getDate());let h='',l='',v=[];
  for(let i=6;i>=0;i--){const x=addDays(a,-i),d=S.days[dk(x)],s=d&&d.sleep!=null?d.sleep:null;if(s!=null)v.push(s);h+=`<i class="${s!=null?'on':''}" style="height:${s!=null?Math.max(6,s/12*44):5}px"></i>`;l+=`<span>${'MTWTFSS'[(x.getDay()+6)%7]}</span>`}
  $('#sbars').innerHTML=h;$('#sbl').innerHTML=l;$('#sAvg').textContent=v.length?(v.length===1?'1 night logged':v.length+'-night average '+(v.reduce((p,q)=>p+q,0)/v.length).toFixed(1)+' h'):'Your last 7 nights show here'}
-const HAB=[['Water',d=>d.water>=8],['Sleep',d=>d.sleep>=7],['Steps',d=>d.steps>=10000],['Study 10 h',d=>d.read>=10],['Daily resets',d=>d.supp&&d.supp.iron&&d.supp.c&&d.supp.pro],['No-phone morning',d=>d.nophone],['Journal',d=>d.journal]];
+const HAB=[['Water',d=>d.water>=8],['Sleep',d=>d.sleep>=7],['Study 10 hrs',d=>d.read>=10],['Brushing',d=>d.brushAm&&d.brushPm]];
 function hStreak(f){const ok=x=>{const v=S.days[dk(x)];return !!(v&&f(v))};let d=new Date(now.getFullYear(),now.getMonth(),now.getDate());if(!ok(d))d=addDays(d,-1);let n=0;while(ok(d)&&n<1000){n++;d=addDays(d,-1)}return n}
 function renderHStreaks(){const el=$('#hs');if(!el)return;const a=new Date(now.getFullYear(),now.getMonth(),now.getDate());
- el.innerHTML=HAB.map(([n,f],j)=>{let dots='';for(let i=6;i>=0;i--){const v=S.days[dk(addDays(a,-i))];dots+=`<s class="${v&&f(v)?'on':''}"></s>`}return `<div style="--c:var(--t${j+1})"><span>${n}</span><i>${dots}</i><b class="dot">${hStreak(f)}<small style="font:500 12px Outfit;text-shadow:none;margin-left:2px">d</small></b></div>`}).join('')}
+ el.innerHTML=HAB.map(([n,f],j)=>{let dots='';for(let i=6;i>=0;i--){const v=S.days[dk(addDays(a,-i))];dots+=`<s class="${v&&f(v)?'on':''}"></s>`}return `<div style="--c:var(--t${[1,2,4,3][j]})"><span>${n}</span><i>${dots}</i><b class="dot">${hStreak(f)}<small style="font:500 12px Outfit;text-shadow:none;margin-left:2px">d</small></b></div>`}).join('')}
 function renderLine(){const inp=$('#line');if(document.activeElement!==inp)inp.value=day().line||'';
  const past=Object.keys(S.days).filter(k=>k<TODAY&&S.days[k].line&&S.days[k].line.trim()).sort().reverse().slice(0,3);
  $('#lines').innerHTML=past.map(k=>`<div><b>${new Date(k+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric'})}</b>${esc(S.days[k].line)}</div>`).join('')||'<p class="empty">My past lines show up here.</p>'}
@@ -1024,7 +1031,7 @@ function renderTodayCal(){const B=blocksFor(WEEK).filter(b=>b.d===todayIdx).sort
  $('#tcal').innerHTML=B.length?B.map(b=>`<div style="--c:var(--${b.c})" class="${b.done?'dn':''}"><small>${b.h==null?'Any time':fmtT(b.h)}</small>${b.rec?'↻ ':''}${esc(b.t)}</div>`).join(''):'<p class="empty">Nothing yet. Clear your head above, or open my week.</p>'}
 function renderDump(){const ta=$('#dump');if(document.activeElement!==ta)ta.value=S.dump||''}
 function renderPixels(){const fk=Object.keys(S.days).filter(k=>dayScore(S.days[k])).sort()[0],st0=new Date(2026,11,14),st=fk&&fk<dk(st0)?mon(new Date(fk+'T12:00')):st0,en=new Date(2027,11,31),cols=Math.ceil((Math.round((en-st)/864e5)+1)/7),MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];let cells='',lab='',logged=0,lastM=-1;
- for(let c=0;c<cols;c++){const ws=addDays(st,c*7);for(let r=0;r<7;r++){const x=addDays(ws,r);if(x>en){cells+='<i style="visibility:hidden"></i>';continue}const k=dk(x),sc=dayScore(S.days[k]);if(sc)logged++;const l=!sc?0:sc<=2?1:sc<=4?2:sc<=6?3:4;cells+=`<i class="l${l} ${k===TODAY?'td':''}" title="${fmtD(x)} · ${sc} of 7"></i>`}
+ for(let c=0;c<cols;c++){const ws=addDays(st,c*7);for(let r=0;r<7;r++){const x=addDays(ws,r);if(x>en){cells+='<i style="visibility:hidden"></i>';continue}const k=dk(x),sc=dayScore(S.days[k]);if(sc)logged++;const l=!sc?0:sc;cells+=`<i class="l${l} ${k===TODAY?'td':''}" title="${fmtD(x)} · ${sc} of 4"></i>`}
   const e=addDays(ws,6),m=e.getMonth();if(m!==lastM&&c<cols-2){lastM=m;lab+=`<span style="grid-column:${c+1}/span 3">${MO[m]}${e.getFullYear()===2026?' ’26':''}</span>`}}
  const gt=`repeat(${cols},minmax(8px,1fr))`;$('#ypg').style.gridTemplateColumns=gt;$('#ypm').style.gridTemplateColumns=gt;$('#ypg').innerHTML=cells;$('#ypm').innerHTML=lab;$('#ypN').textContent=logged+(logged===1?' day':' days')+' lit up'}
 
@@ -1056,7 +1063,7 @@ const pool=slot=>FOOD.map((f,i)=>Object.assign({i},f)).filter(f=>f.s===slot&&(S.
 const mealsOf=k=>S.meals[k]||(S.meals[k]={});
 const groOf=k=>S.groc[k]||(S.groc[k]={got:{},extra:[]});
 const tagsHTML=tg=>tg&&tg.length?`<span class="tags">${tg.map(x=>`<i class="${x}">${TAGN[x]}</i>`).join('')}</span>`:'';
-function renderFood(){const M=mealsOf(WEEK),a=mon(now);
+function renderFood(){renderLog();const M=mealsOf(WEEK),a=mon(now);
  $('#diet').innerHTML=[['veg','Veg'],['egg','+ Eggs'],['all','Everything']].map(([id,n])=>`<button class="${S.diet===id?'on':''}" data-diet="${id}">${n}</button>`).join('');
  let ate=0;$('#plate').innerHTML=SLOTS.map(([s,sn])=>{const k=todayIdx+s,c=M[k];if(c&&c.ate)ate++;return `<div class="meal ${c?'':'none'} ${c&&c.ate?'eaten':''}"><button class="mtop" data-meal="${k}"><span class="em">${c?c.e:'🍽️'}</span><small>${sn}</small><b>${c?esc(c.n):'Tap to pick'}</b>${c?tagsHTML(c.tg):''}</button>${c?`<button class="ate tap" data-ate="${k}">${c.ate?'Ate it ✓':'Ate it'}</button>`:''}</div>`}).join('');
  chip($('#plateChip'),ate/4,'All 4 eaten');
@@ -1099,18 +1106,19 @@ function renderWork(){const p=plan();if(!selS||!p.find(s=>s.id===selS))selS=next
  $('#sess').innerHTML=p.map((s,i)=>`<button class="glass ses tap tc ${s.id===selS?'on':''}" data-ses="${s.id}" style="--c:var(--t${TT[i%4]})"><span class="L dot">${s.id}</span><span><b>${esc(s.n)}</b><small>${esc(s.f)} · ${s.ex.length} moves</small></span>${w[s.id]?`<span class="tagn dn">Done ${DN[(new Date(w[s.id]+'T12:00').getDay()+6)%7]} ✓</span>`:s.id===nu?'<span class="tagn">Next up</span>':''}</button>`).join('');
  const s=p.find(x=>x.id===selS),st=setsOf(s.id),i0=p.indexOf(s);let tot=0,dn=0;
  $('#exCard').style.setProperty('--c',`var(--t${TT[i0%4]})`);
- $('#exT').textContent=s.id+' · '+s.n;$('#exSub').textContent=s.f+' · tap a circle each time a set is done';
+ $('#exT').textContent='Today\'s workout';$('#exSub').textContent=s.f+' · tap a circle each time a set is done';
  $('#exs').innerHTML=s.ex.map(([n,r],i)=>{const k=nSets(r),arr=st[i]||[];tot+=k;const c=arr.slice(0,k).filter(Boolean).length;dn+=c;const hist=S.kg[s.id+':'+i]||{},last=Object.keys(hist).filter(d=>d<TODAY&&hist[d]).sort().pop();
   return `<div class="exr ${c>=k?'full':''}"><span class="n dot">${i+1}</span><div><input class="nm" data-exn="${i}" value="${esc(n)}" aria-label="Exercise name"><input class="rp" data-exr="${i}" value="${esc(r)}" aria-label="Sets and reps"><div class="lt">${last?'Last time: '+esc(hist[last])+' kg':'Log the weight to track progress'}</div></div><div class="sets">${Array.from({length:k},(_,j)=>`<button class="${arr[j]?'on':''}" data-set="${i}:${j}" aria-label="Set ${j+1} of ${esc(n)}" aria-pressed="${!!arr[j]}">${CHECK}</button>`).join('')}</div><label class="kg"><input inputmode="decimal" data-kg="${i}" value="${esc(hist[TODAY]||'')}" placeholder="–" aria-label="Weight in kg for ${esc(n)}"><span>kg</span></label></div>`}).join('');
  chip($('#exChip'),tot?dn/tot:0,'All sets done');$('#exChip').insertAdjacentHTML('beforeend',` · ${dn}/${tot} sets`);
- const done=!!w[s.id];$('#finishW').textContent=done?'Done ✓ · tap to undo':'Finish workout ✦';$('#finishW').classList.toggle('isdone',done);
+ const done=Object.values(w).includes(TODAY);$('#finishW').textContent=done?'Done ✓ · tap to undo':'Finish workout ✦';$('#finishW').classList.toggle('isdone',done);
  $('#wPill').textContent=wk().gym+' of 4 this week';
  const a=mon(now),ds=new Set(Object.values(w));$('#wdots').innerHTML=DN.map((l,i)=>`<i class="${ds.has(dk(addDays(a,i)))?'on':''}" title="${l}">${l[0]}</i>`).join('');
  renderRestBtns();drawRest();renderWu();renderStrong()}
 function tickSet(v){const [i,j]=v.split(':').map(Number),st=setsOf(selS),arr=st[i]||(st[i]=[]);arr[j]=!arr[j];save();renderWork();
  if(arr[j]){blip(500+j*90,.07);burst($(`[data-set="${v}"]`),8);if(S.autoRest!==false)startRest(S.restDef||90)}else blip(380,.05)}
-function finishW(){const w=wd(),s=selS;if(w[s]){delete w[s];wk().gym=Math.max(strongCount(WEEK),wk().gym-1);save();renderWork();blip(380,.08);return}
- w[s]=TODAY;if(wk().gym<4&&!(S.strong||{})[TODAY])wk().gym++;save();renderWork();burst($('#finishW'),28);blip(880,.14);setTimeout(()=>blip(1175,.16),140);toast('Workout done ✦ '+wk().gym+' of 4 this week');stopRest()}
+function finishW(){const w=wd();
+ if(Object.values(w).includes(TODAY)){Object.keys(w).forEach(k=>{if(w[k]===TODAY)delete w[k]});wk().gym=Math.max(strongCount(WEEK),wk().gym-1);save();renderWork();blip(380,.08);return}
+ w['done'+TODAY]=TODAY;if(wk().gym<4)wk().gym++;save();renderWork();burst($('#finishW'),28);blip(880,.14);setTimeout(()=>blip(1175,.16),140);toast('Workout done ✦ '+wk().gym+' of 4 this week')}
 function parseCSV(text){text=text.replace(/^\uFEFF/,'');const head=text.split('\n')[0],sep=head.split(';').length>head.split(',').length?';':',';
  const rows=[];let row=[],f='',q=false;
  for(let i=0;i<text.length;i++){const c=text[i];
@@ -1226,8 +1234,8 @@ function fillSample(){
    const dy=days[dt];if(dy){dy.sets={};dy.sets[s]={};plan0.ex.forEach((e,ei)=>dy.sets[s][ei]=Array(nSets(e[1])).fill(true))}})}
  days[TODAY].sets={C:{0:[true,true,false,false]}};days[TODAY].read=6;days[TODAY].wu={0:true,1:true};
  const W=WEEK,bl=(t,d,h,dur,c,done)=>({id:uid(),t,d,h,dur,c,done:!!done});
- const rec=[{id:'sgym',t:'Gym',days:[0,1,3,4],h:7,dur:60,c:'t6'},{id:'ss1',t:'Study block 1',days:[0,1,2,3,4,5,6],h:8.5,dur:210,c:'t1'},{id:'ss2',t:'Study block 2',days:[0,1,2,3,4,5,6],h:13,dur:210,c:'t4'},{id:'ss3',t:'Study block 3',days:[0,1,2,3,4,5,6],h:17.5,dur:180,c:'t2'}];
- const recDone={};[0,1].forEach(d=>{recDone[W+':ss1:'+d]=true;recDone[W+':ss2:'+d]=true;recDone[W+':sgym:'+d]=true});
+ const rec=SCHED.map(([id,t,h,dur,c,days])=>({id:'sch-'+id,t,days:days||[0,1,2,3,4,5,6],h,dur,c}));
+ const recDone={};[0,1].forEach(d=>['study1','study2','gym'].forEach(x=>recDone[W+':sch-'+x+':'+d]=true));
  const blocks={};blocks[W]=[bl('Mock paper',6,21,60,'t3')];
  const later=[{id:uid(),t:'Print mock papers',d:false},{id:uid(),t:'Check exam registration',d:false},{id:uid(),t:'Buy highlighters',d:true}];
  const meals={},M=meals[W]={},used=new Set();
@@ -1235,10 +1243,10 @@ function fillSample(){
   M[i+s]={n:f.n,e:f.e,tg:f.tg,ing:f.ing,ate:i<todayIdx||(i===todayIdx&&(s==='b'||s==='l'))}}});
  const got={};Object.values(M).forEach(c=>(c.ing||[]).forEach(x=>{if(rnd()<.5)got[x]=true}));
  Object.assign(S,{days,posted,weeks,wdone,kg,rec,recDone,blocks,later,meals,groc:{[W]:{got,extra:['coffee']}},diet:'all',strong:{},
-  wheel:{hop:5,content:6,mba:6,body:4,mind:3,money:5,love:6,travel:3},ms:{'save:0':true},cnt:{},dump:'',sample:true,sampleOffered:true,_real:real});
+  wheel:{hop:5,content:6,mba:6,body:4,mind:3,money:5,love:6,travel:3},ms:{'save:0':true},cnt:{},dump:'',sample:true,sched:1,sampleOffered:true,_real:real});
  seed();save();all();toast('Sample data on ✦ tap "Clear sample data" when you are ready to start')}
-function clearSample(){if(!S._real)return;const wv=S.wv,snd=S.sound,ca=S.ca,bg=S.bg;let r={};try{r=JSON.parse(S._real)}catch(e){}
- S=Object.assign({v:3,days:{},weeks:{},ms:{},cnt:{},wheel:{},posted:[],sound:true,t:0},r,{wv,sound:snd,sampleOffered:true});delete S.sample;delete S._real;S.ca=ca;S.bg=bg;S.themeV2=1;ensure();seed();save();all();toast('Back to my own data')}
+function clearSample(){if(!S._real)return;const wv=S.wv,snd=S.sound,ca=S.ca,bg=S.bg,foodlog=S.foodlog;let r={};try{r=JSON.parse(S._real)}catch(e){}
+ S=Object.assign({v:3,days:{},weeks:{},ms:{},cnt:{},wheel:{},posted:[],sound:true,t:0},r,{wv,sound:snd,sampleOffered:true});delete S.sample;delete S._real;S.ca=ca;S.bg=bg;S.foodlog=foodlog;S.themeV2=1;ensure();seed();save();all();toast('Back to my own data')}
 function renderSampleBtn(){const b=$('#sampleBtn');if(b)b.querySelector('span').textContent=S.sample?'Clear sample data':'Show sample data'}
 function autoSample(){if(!S.sampleOffered)fillSample();renderSampleBtn()}
 
@@ -1247,7 +1255,9 @@ const SUBS=[['fr','FR','t1'],['afm','AFM','t2'],['audit','Audit','t3'],['dt','DT
 const CADEF={fr:[5,8,6],afm:[15,8,4],audit:[15,8,4],dt:[15,8,4],idt:[12,6,3],ibs:[0,0,3]};
 const RV=['1st revision','2nd revision','3rd revision'];
 let caSub='fr',caRev=0;
-function caData(){const c=S.ca||(S.ca={});c.start=c.start||'2026-12-29';c.days=c.days||JSON.parse(JSON.stringify(CADEF));c.topics=c.topics||{};c.done=c.done||{};return c}
+const SYL={"fr": ["Introduction to Ind AS", "Conceptual Framework", "Presentation of Financial Statements", "Measurement based on Accounting Policies", "Assets of Financial Statements", "Liabilities of Financial Statements", "Items impacting Financial Statements", "Disclosures in Financial Statements", "Revenue from Contracts with Customers", "Other Indian Accounting Standards", "Financial Instruments", "Business Combinations", "Consolidated and Separate Financial Statements", "First-time Adoption of Ind AS", "Analysis of Financial Statements", "Professional and Ethical Duties", "Accounting and Technology"], "afm": ["Financial Policy and Corporate Strategy", "Risk Management", "Advanced Capital Budgeting Decisions", "Security Analysis", "Security Valuation", "Portfolio Management", "Securitisation", "Mutual Funds", "Derivatives Analysis and Valuation", "Foreign Exchange Exposure and Risk Management", "International Financial Management", "Interest Rate Risk Management", "Business Valuation", "Mergers, Acquisitions and Corporate Restructuring", "Startup Finance"], "audit": ["Quality Control", "General Auditing Principles and Auditors' Responsibilities", "Audit Planning, Strategy and Execution", "Materiality, Risk Assessment and Internal Control", "Audit Evidence", "Completion and Review", "Reporting", "Specialised Areas", "Related Services", "Review of Financial Information", "Prospective Financial Information and Other Assurance", "Digital Auditing and Assurance", "Group Audits", "Audit of Banks and NBFCs", "Audit of Public Sector Undertakings", "Internal Audit", "Due Diligence, Investigation and Forensic Audit", "SDG and ESG Assurance", "Professional Ethics and Liabilities of Auditors"], "dt": ["Basic Concepts", "Incomes not forming part of Total Income", "Profits and Gains of Business or Profession", "Capital Gains", "Income from Other Sources", "Income of Other Persons", "Set-off and Carry Forward of Losses", "Deductions from Gross Total Income", "Assessment of Various Entities", "Assessment of Trusts and Institutions", "Tax Planning, Avoidance and Evasion", "Taxation of Digital Transactions", "Deduction, Collection and Recovery of Tax", "Income-tax Authorities", "Assessment Procedure", "Appeals and Revision", "Dispute Resolution", "Miscellaneous Provisions", "Unethical Tax Practices and Tax Audit", "Non-Resident Taxation", "Double Taxation Relief", "Advance Rulings", "Transfer Pricing", "BEPS", "Tax Treaties and Model Conventions", "Latest International Tax Developments"], "idt": ["Supply under GST", "Charge of GST", "Place of Supply", "Exemptions from GST", "Time of Supply", "Value of Supply", "Input Tax Credit", "Registration", "Tax Invoice, Credit and Debit Notes", "Accounts and Records", "E-way Bill", "Payment of Tax", "Electronic Commerce Transactions", "Returns", "Import and Export under GST", "Refunds under GST", "Job Work", "Assessment and Audit", "Inspection, Search, Seizure and Arrest", "Demands and Recovery", "Liability, Offences and Penalties", "GST Appeals and Revision", "GST Advance Ruling and Miscellaneous", "Customs: Levy and Exemptions", "Customs: Types of Duty", "Customs: Classification of Goods", "Customs: Valuation", "Customs: Importation and Exportation", "Customs: Warehousing", "Customs: Refund", "Foreign Trade Policy"], "ibs": ["Company Law", "Securities Laws", "Economic Laws: FEMA, FCRA, IBC", "Strategic Cost and Performance Management", "Strategic Management", "Case study practice"]};
+function addSyllabus(c,s){const T=c.topics[s]||(c.topics[s]=[]),have=new Set(T.map(x=>x.t.toLowerCase()));let n=0;SYL[s].forEach(x=>{if(!have.has(x.toLowerCase())){T.push({id:uid(),t:x,d:[0,0,0],done:[false,false,false]});n++}});return n}
+function caData(){const c=S.ca||(S.ca={});c.start=c.start||'2026-12-29';c.days=c.days||JSON.parse(JSON.stringify(CADEF));c.topics=c.topics||{};c.done=c.done||{};if(!c.syl){Object.keys(SYL).forEach(s=>{addSyllabus(c,s)});c.syl=1;save()}return c}
 const caDate=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 function caPlan(){const c=caData(),out={};let d=new Date(c.start+'T12:00'),total=0;
  for(let r=0;r<3;r++)SUBS.forEach(([s])=>{const n=c.days[s][r];out[s+':'+r]={from:d,n};d=addDays(d,n);total+=n});
@@ -1263,15 +1273,18 @@ function renderCA(){const c=caData(),P=caPlan();if(!c.days[caSub][caRev])caRev=c
  const name=SUBS.find(x=>x[0]===caSub)[1],T=c.topics[caSub]||[],n=c.days[caSub][caRev],from=P.out[caSub+':'+caRev].from,dn=c.done[caSub+':'+caRev]||{};
  $('#caName').textContent=name;
  $('#caRevs').innerHTML=[0,1,2].filter(r=>c.days[caSub][r]).map(r=>`<button class="${r===caRev?'on':''}" data-crev="${r}">${RV[r]}</button>`).join('');
- const chipT=t=>`<span class="cachip ${t.done[caRev]?'done':''}"><button data-ctop="${esc(t.id)}" aria-label="Mark done">${t.done[caRev]?'☑':'☐'}</button><span>${esc(t.t)}</span><button data-cun="${esc(t.id)}" aria-label="Take off this day">×</button></span>`;
+ const chipT=t=>`<span class="cachip ${t.done[caRev]?'done':''}"><button data-ctop="${esc(t.id)}" aria-label="Mark done">${t.done[caRev]?'☑':'☐'}</button><span>${esc(t.t)}</span><button data-cedit="${esc(t.id)}" aria-label="Rename">✎</button><button data-cun="${esc(t.id)}" aria-label="Take off this day">×</button></span>`;
  const un=T.filter(t=>!t.d[caRev]||t.d[caRev]>n),opts=Array.from({length:n},(_,i)=>`<option value="${i+1}">Day ${i+1} · ${caDate(addDays(from,i))}</option>`).join('');
- $('#caUn').innerHTML=un.length?`<h4>Not planned yet (${un.length})</h4>`+un.map(t=>`<div class="caun"><span>${esc(t.t)}</span><select class="cain" data-cas="${esc(t.id)}" aria-label="Day for ${esc(t.t)}"><option value="0">Pick a day</option>${opts}</select><button class="ghost tap" data-cdel="${esc(t.id)}">Delete</button></div>`).join(''):(T.length?'':'<p class="empty">Add your topics above, then give each one a day.</p>');
+ $('#caUn').innerHTML=un.length?`<h4>Not planned yet (${un.length})</h4>`+un.map(t=>`<div class="caun"><span>${esc(t.t)}</span><button class="ghost tap" data-cedit="${esc(t.id)}">Rename</button><select class="cain" data-cas="${esc(t.id)}" aria-label="Day for ${esc(t.t)}"><option value="0">Pick a day</option>${opts}</select><button class="ghost tap" data-cdel="${esc(t.id)}">Delete</button></div>`).join(''):(T.length?'':'<p class="empty">Add your topics above, then give each one a day.</p>');
  $('#caDays').innerHTML=Array.from({length:n},(_,i)=>`<div class="caday"><button class="catick ${dn[i+1]?'on':''}" data-cday="${i+1}" aria-label="Day ${i+1} done">${dn[i+1]?'✓':''}</button><b>Day ${i+1}<br><small style="color:var(--iv3)">${caDate(addDays(from,i))}</small></b><div class="cachips">${T.filter(t=>t.d[caRev]===i+1).map(chipT).join('')||'<small style="color:var(--iv3)">No topics yet</small>'}</div></div>`).join('')}
 $('#v-ca').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const D=t.dataset,c=caData(),T=c.topics[caSub]||(c.topics[caSub]=[]),find=id=>T.find(x=>x.id===id);
  if(D.csub)caSub=D.csub;else if(D.crev)caRev=+D.crev;
  else if(D.cday){const k=caSub+':'+caRev,d=c.done[k]||(c.done[k]={});d[D.cday]=!d[D.cday]}
  else if(D.ctop){const x=find(D.ctop);x.done[caRev]=!x.done[caRev]}
  else if(D.cun)find(D.cun).d[caRev]=0;
+ else if(D.cedit){const x=find(D.cedit),v=prompt('Rename topic',x.t);if(!v||!v.trim())return;x.t=v.trim()}
+ else if(t.id==='caSyl'){const n=addSyllabus(c,caSub);toast(n?n+' topics added':'Syllabus already there')}
+ else if(t.id==='caIcs'){exportIcs();return}
  else if(D.cdel)c.topics[caSub]=T.filter(x=>x.id!==D.cdel);
  else if(t.id==='caAdd'){const v=$('#caNew').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!v.length){toast('Type at least one topic');return}v.forEach(x=>T.push({id:uid(),t:x,d:[0,0,0],done:[false,false,false]}));$('#caNew').value=''}
  else if(t.id==='caSpread'){const n=c.days[caSub][caRev],un=T.filter(x=>!x.d[caRev]||x.d[caRev]>n);if(!un.length||!n){toast('Nothing left to spread');return}un.forEach((x,i)=>x.d[caRev]=Math.floor(i*n/un.length)+1)}
@@ -1286,7 +1299,7 @@ $('#v-ca').addEventListener('change',e=>{const t=e.target,c=caData();
 
 /* ===== backup, restore, photo ===== */
 function applyBg(){['#scene','#stage'].forEach(q=>{const el=$(q);el.classList.toggle('photo',!!S.bg);el.style.backgroundImage=S.bg?(q==='#scene'?'linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.6)),':'')+`url("${S.bg}")`:''});$('#noPhoto').hidden=!S.bg}
-function backup(){let d=Object.assign({},S);if(S.sample&&S._real)d=Object.assign(JSON.parse(S._real),{ca:S.ca,bg:S.bg,wv:S.wv,themeV2:1,sampleOffered:true});delete d._real;
+function backup(){let d=Object.assign({},S);if(S.sample&&S._real)d=Object.assign(JSON.parse(S._real),{ca:S.ca,bg:S.bg,foodlog:S.foodlog,wv:S.wv,themeV2:1,sampleOffered:true});delete d._real;
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'my-2027-planner',data:d})],{type:'application/json'}));a.download='planner-backup-'+dk(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();toast('Backup saved to your downloads')}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tool]');if(!t)return;const k=t.dataset.tool;
  if(k==='backup')backup();if(k==='restore')$('#restoreFile').click();if(k==='photo')$('#photoFile').click();if(k==='nophoto'){delete S.bg;save();applyBg()}});
@@ -1297,11 +1310,57 @@ $('#restoreFile').addEventListener('change',async e=>{const f=e.target.files[0];
 $('#photoFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const img=new Image(),u=URL.createObjectURL(f);
  img.onload=()=>{const k=Math.min(1,1600/img.width),cv=document.createElement('canvas');cv.width=img.width*k;cv.height=img.height*k;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(u);S.bg=cv.toDataURL('image/jpeg',.8);save();applyBg()};
  img.onerror=()=>toast('Could not open that picture');img.src=u});
+/* ===== calendar file in and out ===== */
+const icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([,;])/g,'\\$1');
+function fold(l){let o='';while(l.length>60){o+=l.slice(0,60)+'\r\n ';l=l.slice(60)}return o+l}
+function makeIcs(){const c=caData(),P=caPlan(),stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//my-2027-planner//EN'];
+ for(let r=0;r<3;r++)SUBS.forEach(([s,name])=>{const x=P.out[s+':'+r];for(let i=0;i<x.n;i++){const d=addDays(x.from,i),T=(c.topics[s]||[]).filter(t=>t.d[r]===i+1).map(t=>t.t);
+  out.push('BEGIN:VEVENT','UID:ca-'+s+'-'+r+'-'+(i+1)+'@my-2027-planner','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+dk(d).replace(/-/g,''),'DTEND;VALUE=DATE:'+dk(addDays(d,1)).replace(/-/g,''),fold('SUMMARY:'+icsEsc(name+' · Rev '+(r+1)+' · Day '+(i+1))),fold('DESCRIPTION:'+icsEsc(T.join('\n'))),'END:VEVENT')}});
+ out.push('END:VCALENDAR');return out.join('\r\n')+'\r\n'}
+function exportIcs(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([makeIcs()],{type:'text/calendar'}));a.download='ca-plan.ics';document.body.appendChild(a);a.click();a.remove();toast('Open ca-plan.ics to add it to Calendar')}
+function icsDate(v){const m=v.match(/^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)(\d\d)(Z?))?/);if(!m)return null;const a=[+m[1],m[2]-1,+m[3],+(m[4]||0),+(m[5]||0)];return {d:m[7]?new Date(Date.UTC(...a)):new Date(...a),timed:!!m[4]}}
+function readIcs(text){const ev=[];let e=null,skip=0;text.replace(/\r?\n[ \t]/g,'').split(/\r?\n/).forEach(l=>{
+  if(l==='BEGIN:VEVENT'){e={ex:[]};return}if(l==='END:VEVENT'){if(e&&e.start)ev.push(e);e=null;return}if(!e)return;
+  if(l.startsWith('BEGIN:')){skip++;return}if(l.startsWith('END:')){skip--;return}if(skip)return;
+  const i=l.indexOf(':'),k=l.slice(0,i).split(';')[0],v=l.slice(i+1);
+  if(k==='SUMMARY')e.t=v.replace(/\\n/gi,' ').replace(/\\(.)/g,'$1');if(k==='DTSTART')e.start=icsDate(v);if(k==='DTEND')e.end=icsDate(v);if(k==='RRULE')e.rule=Object.fromEntries(v.split(';').map(x=>x.split('=')));if(k==='EXDATE')v.split(',').forEach(x=>{const d=icsDate(x);if(d)e.ex.push(dk(d.d))})});
+ return ev}
+function occurrences(e){const s=e.start.d,lo=new Date(2026,11,1),hi=new Date(2027,11,31,23,59),R=e.rule;
+ if(!R)return s>=lo&&s<=hi?[s]:[];
+ if(R.FREQ!=='DAILY'&&R.FREQ!=='WEEKLY'){return s>=lo&&s<=hi?[s]:[]}
+ const step=+R.INTERVAL||1,until=R.UNTIL?icsDate(R.UNTIL).d:hi,DAYS=['MO','TU','WE','TH','FR','SA','SU'],by=R.BYDAY?R.BYDAY.split(','):[DAYS[(s.getDay()+6)%7]],out=[];let count=0;
+ for(let i=0;i<4000;i++){const d=new Date(s.getFullYear(),s.getMonth(),s.getDate()+i,s.getHours(),s.getMinutes());if(d>hi||(d>until&&dk(d)!==dk(until)))break;
+  const wkn=Math.round((mon(d)-mon(s))/6048e5);const hit=R.FREQ==='DAILY'?i%step===0:wkn%step===0&&by.includes(DAYS[(d.getDay()+6)%7]);
+  if(!hit)continue;count++;if(R.COUNT&&count>+R.COUNT)break;if(d>=lo&&!e.ex.includes(dk(d)))out.push(d)}
+ return out}
+function importIcs(text){const ev=readIcs(text);if(!ev.length){toast('No events found in that file');return}
+ if(S.sample)clearSample();Object.keys(S.blocks).forEach(k=>S.blocks[k]=S.blocks[k].filter(b=>!b.id.startsWith('ics')));
+ let n=0;ev.forEach(e=>occurrences(e).forEach(d=>{const k=dk(mon(d));(S.blocks[k]||(S.blocks[k]=[])).push({id:'ics'+uid(),t:e.t||'Event',d:(d.getDay()+6)%7,h:e.start.timed?d.getHours()+d.getMinutes()/60:null,dur:e.end&&e.start.timed?Math.max(15,(e.end.d-e.start.d)/6e4):60,c:'t2',done:false});n++}));
+ save();renderWeek();toast(n+' events added to My week')}
+
+/* ===== food log ===== */
+function renderLog(){const L=S.foodlog||(S.foodlog={}),ds=Object.keys(L).sort().reverse().slice(0,5),t=L[TODAY]||[];
+ $('#flSum').textContent=t.length?'Today: '+Math.round(t.reduce((a,x)=>a+x.kcal,0))+' kcal · '+Math.round(t.reduce((a,x)=>a+x.protein,0))+' g protein':'';
+ $('#flList').innerHTML=ds.map(d=>`<h4>${esc(fmtD(new Date(d+'T12:00')))}</h4>`+L[d].map((x,i)=>`<div class="caun"><span>${x.meal?esc(x.meal)+': ':''}${esc(x.name)}</span><small>${x.kcal?x.kcal+' kcal':''}${x.protein?' · '+x.protein+' g protein':''}</small><button class="ghost tap" data-tool="fldel" data-key="${esc(d)}" data-n="${i}" aria-label="Delete">×</button></div>`).join('')).join('')}
+function addLog(d,x){const L=S.foodlog||(S.foodlog={});(L[d]||(L[d]=[])).push(x)}
+function parseMeal(line){const k=line.match(/(\d+(?:\.\d+)?)\s*(?:kcal|cal)\b/i),p=line.match(/(\d+(?:\.\d+)?)\s*g\s*protein/i);let rest=line.replace(k?k[0]:'','').replace(p?p[0]:'','');const m=rest.match(/^\s*(breakfast|lunch|snacks?|dinner)\s*[:\-]\s*/i);if(m)rest=rest.slice(m[0].length);
+ return {meal:m?m[1]:'',name:rest.replace(/[\s,;·\-]+$/,'').trim()||line,kcal:k?+k[1]:0,protein:p?+p[1]:0}}
+function isoDay(v){v=String(v).trim();let m=v.match(/^(\d{4})-(\d\d)-(\d\d)/);if(m)return m[0];m=v.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})/);return m?m[3]+'-'+pad(+m[2])+'-'+pad(+m[1]):null}
+function importFood(text){const rows=parseCSV(text),H=(rows.shift()||[]).map(x=>x.trim().toLowerCase()),col=re=>H.findIndex(x=>re.test(x));
+ const D=col(/date|day/),M=col(/meal/),N=col(/food|item|name/),K=col(/cal|energy/),P=col(/protein/);if(N<0){toast('I need a column called Food');return}
+ let n=0;rows.forEach(r=>{const name=(r[N]||'').trim(),d=D<0?TODAY:isoDay(r[D]||'');if(!name||!d)return;const x={meal:M<0?'':r[M]||'',name,kcal:parseFloat(r[K])||0,protein:parseFloat(r[P])||0};
+  const have=((S.foodlog||{})[d]||[]).some(y=>y.meal===x.meal&&y.name===x.name&&y.kcal===x.kcal);if(!have){addLog(d,x);n++}});
+ save();renderLog();toast(n+' meals imported')}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tool]');if(!t)return;const k=t.dataset.tool;
+ if(k==='icsin')$('#icsFile').click();if(k==='flfile')$('#flFile').click();
+ if(k==='fladd'){const v=$('#flIn').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!v.length){toast('Type a meal first');return}v.forEach(x=>addLog(TODAY,parseMeal(x)));$('#flIn').value='';save();renderLog()}
+ if(k==='fldel'){const L=S.foodlog[t.dataset.key];L.splice(+t.dataset.n,1);if(!L.length)delete S.foodlog[t.dataset.key];save();renderLog()}});
+[['#icsFile',importIcs],['#flFile',importFood]].forEach(([q,fn])=>$(q).addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(f)fn(await f.text())}));
 if(!S.themeV2){S.wv='drive';S.themeV2=1}
 applyWorld();applyBg();
 
 /* routing */
-const VIEWS=['ca','home','today','week','food','work','goals','chapters','wheel','story'];let curCh=1,played=false;
+const VIEWS=['ca','home','today','week','work','goals','chapters','wheel','story'];let curCh=1,played=false;
 function show(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
  $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
  if(v==='ca')renderCA();if(v==='week')renderWeek();if(v==='food')renderFood();if(v==='work')renderWork();
